@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "brev-cli": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1778875883,
+        "narHash": "sha256-UugUS7WA/ARU7GWKzOUQPWZpzxJt7A9g9y7JfDcoTVA=",
+        "owner": "brevdev",
+        "repo": "brev-cli",
+        "rev": "1de32c6606ad7cccb24fcf392394fc8cd3c3a830",
+        "type": "github"
+      },
+      "original": {
+        "owner": "brevdev",
+        "ref": "idhanani/feat-brev-ssh-config-env-var",
+        "repo": "brev-cli",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -17,6 +34,27 @@
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "nix-darwin": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1772129556,
+        "narHash": "sha256-Utk0zd8STPsUJPyjabhzPc5BpPodLTXrwkpXBHYnpeg=",
+        "owner": "nix-darwin",
+        "repo": "nix-darwin",
+        "rev": "ebec37af18215214173c98cf6356d0aca24a2585",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-darwin",
+        "ref": "nix-darwin-25.11",
+        "repo": "nix-darwin",
         "type": "github"
       }
     },
@@ -38,7 +76,9 @@
     },
     "root": {
       "inputs": {
+        "brev-cli": "brev-cli",
         "home-manager": "home-manager",
+        "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs"
       }
     }
