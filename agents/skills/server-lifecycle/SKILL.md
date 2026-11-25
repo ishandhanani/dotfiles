@@ -15,6 +15,12 @@ Use this skill for SGLang/Dynamo benchmark recipes managed by srt-slurm. YAML is
 - Use bounded model readiness plus a tiny inference request before load. Watch startup logs and process exit; a listening port or frontend `/health` alone does not establish readiness.
 - Start requested telemetry before load and stop task-owned telemetry at cleanup. Verify request errors, cancellation, and GPU/process cleanup before reporting measurements.
 
+## Job status collector
+
+- Submit from the cluster's canonical srt-slurm checkout named in its compute note. Its `srtslurm.yaml` carries `reporting.status.endpoint`, so every job reports its lifecycle to the status collector; the write token reaches the reporter through `~/.bashrc` from `~/.config/srtctl/status.env`, never through a recipe (the resolved config lands in the lockfile and the uploaded log directory).
+- Watch a run from anywhere instead of polling `squeue` or tailing the sweep log: `GET <endpoint>/api/jobs/<job_id>` for the record, `GET <endpoint>/api/jobs/<job_id>/events?after=<cursor>` to follow it, both with `Authorization: Bearer $SRTCTL_STATUS_READ_TOKEN` from the local `~/.config/srtctl/status.env`. The browser UI and the endpoint are recorded in the compute registry, not here.
+- A job that Slurm shows running but the collector never lists means the checkout predates the token-aware reporter or `$SRTCTL_STATUS_TOKEN` was unset in the submit shell; the sweep log then carries a `rejected` or `redirected` warning. Fix the checkout or the shell, not the recipe.
+
 ## Conditional references
 
 - For schema/renderer/CLI changes, read [rendering.md](references/rendering.md) for targeted checks and required lifecycle behavior.

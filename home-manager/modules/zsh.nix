@@ -140,6 +140,20 @@ in
       aws.disabled = true;
       gcloud.disabled = true;
       git_status.disabled = true;
+      format = "$all$custom$line_break$character";
+      # VPN indicators. Each daemon creates its TUN device only while the
+      # tunnel is up, so a shell builtin test on sysfs is enough: no external
+      # process, no daemon round-trip.
+      custom.tailscale = {
+        when = "[ -d /sys/class/net/tailscale0 ]";
+        format = "[🔗 tailscale]($style) ";
+        style = "bold green";
+      };
+      custom.atmos = {
+        when = "[ -d /sys/class/net/atmos ]";
+        format = "[🛡️ atmos]($style) ";
+        style = "bold cyan";
+      };
     };
   };
 
