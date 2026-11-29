@@ -73,13 +73,7 @@ ssh -T git@github.com                        # greets you by name
 op signout
 ```
 
-From a Mac signed in to 1Password you can load a box without signing in on it:
-
-```bash
-op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh BOX 'SSH_AUTH_SOCK=/run/user/$(id -u)/ssh-agent ssh-add -'
-```
-
-Machines that reach your clusters also need the two host lists, which are 1Password notes. Skip this on Brev boxes.
+Only machines that ssh to your own hosts or clusters need the two host lists, which are 1Password notes.
 
 ```bash
 umask 077
