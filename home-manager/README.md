@@ -71,6 +71,16 @@ op signin
 op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh-add -
 ```
 
+Host lists are 1Password notes, not files in this repo: `config.me` (personal hosts, Personal vault) and `config.compute` (NVIDIA login hosts, nvidia vault). `ssh.nix` includes both, and ssh ignores them if missing. On a new machine, write them out once:
+
+```bash
+umask 077
+op read "op://Personal/config.me/notesPlain" > ~/.ssh/config.me
+op read "op://nvidia/config.compute/notesPlain" > ~/.ssh/config.compute
+```
+
+`~/.ssh/config.local` belongs to Brev (`BREV_SSH_CONFIG_FILE`), so do not sync or hand-edit it.
+
 ## First-run conflicts and migration
 
 Home Manager backs up conflicting regular files with `.backup`. If a backup already exists, preserve or move it before retrying. Home Manager intentionally does not replace unrelated symlinks: if the Nix installer left `~/.profile` pointing to `~/.zprofile`, move that symlink aside before running `make apply` again. Existing Home Manager-owned links are handled automatically.

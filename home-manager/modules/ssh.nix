@@ -24,7 +24,11 @@ in
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
+    # config.me and config.compute are host lists stored as 1Password notes (see README).
+    # config.local is Brev's; ssh ignores include files that do not exist.
     includes = [
+      "~/.ssh/config.me"
+      "~/.ssh/config.compute"
       "~/.ssh/config.local"
       "~/.brev/ssh_config"
     ];
