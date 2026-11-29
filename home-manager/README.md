@@ -11,6 +11,7 @@ make install
 # Restart your terminal so Nix is on PATH.
 make setup-macos    # Skip on Linux.
 make apply
+# Then load your SSH key: see "SSH keys" below.
 ```
 
 `make install` installs Determinate Nix if needed. It does not apply configuration. Homebrew is not required or installed.
@@ -62,7 +63,27 @@ Chrome extensions come from `chrome/extensions.json` and use `normal_installed` 
 
 ## SSH keys
 
-Private keys and host lists live in 1Password, not in this repo; the matching public keys are linked from `ssh/`. On every machine, sign in with `op` and load the key into the system ssh-agent after each boot; `ssh` and git signing then use it. Host lists are the 1Password notes `config.me` and `config.compute`, written to `~/.ssh/`. `~/.ssh/config.local` belongs to Brev, so leave it alone.
+Private keys and host lists live in 1Password, not in this repo; the matching public keys are linked from `ssh/`. After `make apply`, and again after every reboot (the ssh-agent holds the key only in memory), load the key into the system ssh-agent. Signing in to `op` is the only step that needs you; an agent can run the rest.
+
+```bash
+op account add --address my.1password.com   # first time only; asks for email, Secret Key, and password
+eval "$(op signin)"
+op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh-add -
+ssh-add -l                                   # shows the id_ed2551 fingerprint
+ssh -T git@github.com                        # greets you by name
+```
+
+If `ssh-add` rejects stdin, write the key to `/dev/shm`, add it, and `shred -u` it. Once GitHub and a signed commit both work, delete any old private key file from `~/.ssh`.
+
+Machines that reach your clusters also need the two host lists, which are 1Password notes. Skip this on Brev boxes; ssh ignores include files that do not exist.
+
+```bash
+umask 077
+op read "op://Personal/config.me/notesPlain" > ~/.ssh/config.me
+op read "op://nvidia/config.compute/notesPlain" > ~/.ssh/config.compute
+```
+
+`~/.ssh/config.local` belongs to Brev, so leave it alone. Never print or log key material.
 
 ## First-run conflicts and migration
 
