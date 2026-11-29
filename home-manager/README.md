@@ -62,24 +62,7 @@ Chrome extensions come from `chrome/extensions.json` and use `normal_installed` 
 
 ## SSH keys
 
-Personal keys live in 1Password and the matching public keys are linked from `ssh/`. On macOS, turn on Settings > Developer > Use the SSH agent in 1Password; `ssh` and git commit signing then use it (`modules/ssh.nix`, `modules/git.nix`), and signing needs 1Password unlocked.
-
-On a Linux box no private key is kept on disk. After each boot, sign in to 1Password and load the key into the local ssh-agent:
-
-```bash
-op signin
-op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh-add -
-```
-
-Host lists are 1Password notes, not files in this repo: `config.me` (personal hosts, Personal vault) and `config.compute` (NVIDIA login hosts, nvidia vault). `ssh.nix` includes both, and ssh ignores them if missing. On a new machine, write them out once:
-
-```bash
-umask 077
-op read "op://Personal/config.me/notesPlain" > ~/.ssh/config.me
-op read "op://nvidia/config.compute/notesPlain" > ~/.ssh/config.compute
-```
-
-`~/.ssh/config.local` belongs to Brev (`BREV_SSH_CONFIG_FILE`), so do not sync or hand-edit it.
+Private keys and host lists live in 1Password, not in this repo; the matching public keys are linked from `ssh/`. On macOS, `ssh` and git signing use the 1Password SSH agent (enable it in 1Password settings). On Linux, load the key into the local ssh-agent with `op` after each boot. Host lists are the 1Password notes `config.me` and `config.compute`, written to `~/.ssh/`. `~/.ssh/config.local` belongs to Brev, so leave it alone.
 
 ## First-run conflicts and migration
 
