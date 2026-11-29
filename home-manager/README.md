@@ -62,7 +62,7 @@ Chrome extensions come from `chrome/extensions.json` and use `normal_installed` 
 
 ## SSH keys
 
-Private keys and host lists live in 1Password, not in this repo; the matching public keys are linked from `ssh/`. On macOS, `ssh` and git signing use the 1Password SSH agent (enable it in 1Password settings). On Linux, load the key into the local ssh-agent with `op` after each boot. Host lists are the 1Password notes `config.me` and `config.compute`, written to `~/.ssh/`. `~/.ssh/config.local` belongs to Brev, so leave it alone.
+Private keys and host lists live in 1Password, not in this repo; the matching public keys are linked from `ssh/`. On every machine, sign in with `op` and load the key into the system ssh-agent after each boot; `ssh` and git signing then use it. Host lists are the 1Password notes `config.me` and `config.compute`, written to `~/.ssh/`. `~/.ssh/config.local` belongs to Brev, so leave it alone.
 
 ## First-run conflicts and migration
 

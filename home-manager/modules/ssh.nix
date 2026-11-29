@@ -1,25 +1,18 @@
 { config, pkgs, lib, ... }:
 
-let
-  isDarwin = pkgs.stdenv.isDarwin;
-  isLinux = pkgs.stdenv.isLinux;
-
-  # Mac: personal keys live only in 1Password and are served by its SSH agent.
-  # The path contains a space, so ssh needs it quoted.
-  onePasswordAgent = ''"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"'';
-in
 {
   # Brev must write to the included local file, not the Nix-managed config.
   home.sessionVariables.BREV_SSH_CONFIG_FILE = "${config.home.homeDirectory}/.ssh/config.local";
 
-  # Public keys only. Config files reference these; the agent supplies the private halves.
+  # Private keys live in 1Password and are loaded into the system ssh-agent with `op`.
+  # Only public keys are kept on disk; config files reference these and the agent
+  # supplies the private halves.
   home.file = {
     ".ssh/id_ed2551.pub".source = ../../ssh/id_ed2551.pub;
     ".ssh/id_ed25519.pub".source = ../../ssh/id_ed25519.pub;
   };
 
-  # Linux boxes: the 1Password CLI, to load a key into the local ssh-agent after `op signin`.
-  home.packages = lib.optionals isLinux [ pkgs._1password-cli ];
+  home.packages = [ pkgs._1password-cli ];
 
   programs.ssh = {
     enable = true;
@@ -35,15 +28,11 @@ in
     matchBlocks = {
       "*" = {
         forwardAgent = false;
-        addKeysToAgent = lib.mkIf isLinux "yes";
         compression = false;
         serverAliveInterval = 60;
         serverAliveCountMax = 3;
         hashKnownHosts = false;
         userKnownHostsFile = "~/.ssh/known_hosts";
-        extraOptions = lib.optionalAttrs isDarwin {
-          "IdentityAgent" = onePasswordAgent;
-        };
         controlMaster = "auto";
         controlPath = "~/.ssh/sockets/%r@%h-%p";
         controlPersist = "600";
@@ -53,7 +42,6 @@ in
         user = "git";
         identityFile = "~/.ssh/id_ed2551.pub";
         identitiesOnly = true;
-        addKeysToAgent = lib.mkIf isLinux "yes";
       };
     };
   };
@@ -63,7 +51,6 @@ in
     mkdir -p ~/.ssh/sockets
   '';
 
-  # Linux runs a local ssh-agent. The key is loaded into it from 1Password after each
-  # boot (see README), so no private key is kept on disk.
-  services.ssh-agent.enable = isLinux;
+  # macOS already runs a launchd ssh-agent; Linux needs its own.
+  services.ssh-agent.enable = pkgs.stdenv.isLinux;
 }
