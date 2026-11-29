@@ -30,7 +30,7 @@
 
       commit.gpgsign = true;
       gpg.format = "ssh";
-      # Mac: sign through 1Password. Linux: unchanged (local agent holds the key).
+      # Mac: sign through 1Password. Linux: ssh-keygen signs with the key in the local agent.
       user.signingkey = "~/.ssh/id_ed2551.pub";
       gpg.ssh.program = lib.mkIf pkgs.stdenv.isDarwin
         "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";

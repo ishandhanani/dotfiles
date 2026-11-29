@@ -58,7 +58,18 @@ home-manager/scripts/install-mac-apps.sh --dry-run    # Show missing installs wi
 
 The installer copies ZIP/DMG app bundles into `/Applications`; PKG installers may request sudo. Temporary downloads and mounted images are cleaned up on exit. App updates remain with the apps' own updaters.
 
-Chrome extensions come from `chrome/extensions.json` and use `normal_installed` policy. Reload `chrome://policy` if Chrome was already running. App sign-in, work SSO, and 1Password authentication remain manual; this setup does not configure a 1Password SSH agent.
+Chrome extensions come from `chrome/extensions.json` and use `normal_installed` policy. Reload `chrome://policy` if Chrome was already running. App sign-in, work SSO, and 1Password authentication remain manual.
+
+## SSH keys
+
+Personal keys live in 1Password and the matching public keys are linked from `ssh/`. On macOS, turn on Settings > Developer > Use the SSH agent in 1Password; `ssh` and git commit signing then use it (`modules/ssh.nix`, `modules/git.nix`), and signing needs 1Password unlocked.
+
+On a Linux box no private key is kept on disk. After each boot, sign in to 1Password and load the key into the local ssh-agent:
+
+```bash
+op signin
+op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh-add -
+```
 
 ## First-run conflicts and migration
 

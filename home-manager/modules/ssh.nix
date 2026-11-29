@@ -12,13 +12,13 @@ in
   # Brev must write to the included local file, not the Nix-managed config.
   home.sessionVariables.BREV_SSH_CONFIG_FILE = "${config.home.homeDirectory}/.ssh/config.local";
 
-  # Mac: public keys only. Config files reference these; 1Password supplies the private halves.
-  home.file = lib.mkIf isDarwin {
+  # Public keys only. Config files reference these; the agent supplies the private halves.
+  home.file = {
     ".ssh/id_ed2551.pub".source = ../../ssh/id_ed2551.pub;
     ".ssh/id_ed25519.pub".source = ../../ssh/id_ed25519.pub;
   };
 
-  # Linux boxes: the 1Password CLI, to fetch keys after `op signin` on a new machine.
+  # Linux boxes: the 1Password CLI, to load a key into the local ssh-agent after `op signin`.
   home.packages = lib.optionals isLinux [ pkgs._1password-cli ];
 
   programs.ssh = {
@@ -47,7 +47,7 @@ in
       "github.com" = {
         hostname = "github.com";
         user = "git";
-        identityFile = if isDarwin then "~/.ssh/id_ed2551.pub" else "~/.ssh/id_ed2551";
+        identityFile = "~/.ssh/id_ed2551.pub";
         identitiesOnly = true;
         addKeysToAgent = lib.mkIf isLinux "yes";
       };
@@ -59,17 +59,7 @@ in
     mkdir -p ~/.ssh/sockets
   '';
 
-  # Linux keeps a local ssh-agent and loads the key from disk, as before.
+  # Linux runs a local ssh-agent. The key is loaded into it from 1Password after each
+  # boot (see README), so no private key is kept on disk.
   services.ssh-agent.enable = isLinux;
-
-  # Linux: add your key automatically on login if agent is running and key not already loaded
-  home.activation.sshAddKeyLinux = lib.mkIf isLinux ''
-    if [ -f ~/.ssh/id_ed2551 ]; then
-      # Check if agent is running and key is not already loaded
-      if ! ssh-add -l >/dev/null 2>&1 | grep -q id_ed2551; then
-        eval "$(ssh-agent -s)" >/dev/null 2>&1 || true
-        ssh-add ~/.ssh/id_ed2551 >/dev/null 2>&1 || true
-      fi
-    fi
-  '';
 }
