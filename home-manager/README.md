@@ -41,7 +41,7 @@ Nix dependencies are pinned by `flake.lock`. Commands use `--impure` only to rea
 
 The `brev-cli` input in `flake.nix` selects `brevdev/brev-cli` branch `idhanani/feat-brev-ssh-config-env-var`; `flake.lock` pins its published commit. `modules/clis.nix` builds that source with Nix's Go compiler and installs it at `~/.local/bin/brev`. No existing Go installation or local Brev checkout is needed, and there is no fallback to the upstream release installer.
 
-Home Manager exports `BREV_SSH_CONFIG_FILE=$HOME/.ssh/config.local` for Bash and zsh. Brev can update this writable file while `~/.ssh/config` remains Nix-managed and includes it. Start a new shell after applying to load the variable.
+Home Manager exports `BREV_SSH_CONFIG_FILE=$HOME/.ssh/config.brev` for Bash and zsh. Brev can update this writable file while `~/.ssh/config` remains Nix-managed and includes it. Start a new shell after applying to load the variable.
 
 On the first apply, Home Manager backs up an existing regular `~/.local/bin/brev` to `brev.backup` and links the configured build. Later applies reuse the Nix build. Unrelated symlinks and existing backup conflicts need the same manual handling described below. Keep development builds at a separate path; `BREV_CLI_SOURCE_DIR` no longer selects the managed CLI.
 
@@ -69,19 +69,11 @@ Private keys and host lists live in 1Password, not in this repo; the matching pu
 op account add --address my.1password.com   # first time only; asks for email, Secret Key, and password
 eval "$(op signin)"
 op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh-add -
-ssh-add -l                                   # shows the id_ed2551 fingerprint
 ssh -T git@github.com                        # greets you by name
+op signout
 ```
 
-If `ssh-add` rejects stdin, write the key to `/dev/shm`, add it, and `shred -u` it. Sign out with `op signout` once the key is loaded; the agent keeps it. Once GitHub and a signed commit both work, delete any old private key file from `~/.ssh`: `ssh-keygen` signs with a leftover private key file when the agent has no key, so a passing signing test proves nothing while one exists.
-
-From a Mac signed in to 1Password you can load a box without signing in on it; the Mac's unlock is the approval:
-
-```bash
-op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh BOX 'SSH_AUTH_SOCK=/run/user/$(id -u)/ssh-agent ssh-add -'
-```
-
-Machines that reach your clusters also need the two host lists, which are 1Password notes. Skip this on Brev boxes; ssh ignores include files that do not exist.
+Only machines that ssh to your own hosts or clusters need the two host lists, which are 1Password notes.
 
 ```bash
 umask 077
@@ -89,7 +81,7 @@ op read "op://Personal/config.me/notesPlain" > ~/.ssh/config.me
 op read "op://nvidia/config.compute/notesPlain" > ~/.ssh/config.compute
 ```
 
-`~/.ssh/config.local` belongs to Brev, so leave it alone. Never print or log key material.
+`~/.ssh/config.brev` belongs to Brev, so leave it alone. Never print or log key material.
 
 ## First-run conflicts and migration
 
