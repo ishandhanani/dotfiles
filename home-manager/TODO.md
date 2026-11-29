@@ -53,3 +53,7 @@ home.packages = lib.optionals isLinux [
 - [Nix Package Search](https://search.nixos.org)
 - [Awesome Nix](https://github.com/nix-community/awesome-nix)
 - [Home Manager Examples](https://github.com/nix-community/home-manager/tree/master/tests)
+
+## Rex
+
+Rex is not in the cask catalog yet (beta, invite-only), so it is installed manually from the beta invite. Once it has a public download or cask, add a row to `scripts/mac-apps.tsv`.
