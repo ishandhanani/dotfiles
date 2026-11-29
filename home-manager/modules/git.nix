@@ -30,8 +30,9 @@
 
       commit.gpgsign = true;
       gpg.format = "ssh";
+      # ssh-keygen signs with this key from the ssh-agent.
       user.signingkey = "~/.ssh/id_ed2551.pub";
-      
+
       url = {
         "git@github.com:" = {
           insteadOf = "https://github.com/";

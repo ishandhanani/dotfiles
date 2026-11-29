@@ -11,6 +11,7 @@ make install
 # Restart your terminal so Nix is on PATH.
 make setup-macos    # Skip on Linux.
 make apply
+# Then load your SSH key: see "SSH keys" below.
 ```
 
 `make install` installs Determinate Nix if needed. It does not apply configuration. Homebrew is not required or installed.
@@ -58,7 +59,37 @@ home-manager/scripts/install-mac-apps.sh --dry-run    # Show missing installs wi
 
 The installer copies ZIP/DMG app bundles into `/Applications`; PKG installers may request sudo. Temporary downloads and mounted images are cleaned up on exit. App updates remain with the apps' own updaters.
 
-Chrome extensions come from `chrome/extensions.json` and use `normal_installed` policy. Reload `chrome://policy` if Chrome was already running. App sign-in, work SSO, and 1Password authentication remain manual; this setup does not configure a 1Password SSH agent.
+Chrome extensions come from `chrome/extensions.json` and use `normal_installed` policy. Reload `chrome://policy` if Chrome was already running. App sign-in, work SSO, and 1Password authentication remain manual.
+
+## SSH keys
+
+Private keys and host lists live in 1Password, not in this repo; the matching public keys are linked from `ssh/`. After `make apply`, and again after every reboot (the ssh-agent holds the key only in memory), load the key into the system ssh-agent. Signing in to `op` is the only step that needs you; an agent can run the rest.
+
+```bash
+op account add --address my.1password.com   # first time only; asks for email, Secret Key, and password
+eval "$(op signin)"
+op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh-add -
+ssh-add -l                                   # shows the id_ed2551 fingerprint
+ssh -T git@github.com                        # greets you by name
+```
+
+If `ssh-add` rejects stdin, write the key to `/dev/shm`, add it, and `shred -u` it. Sign out with `op signout` once the key is loaded; the agent keeps it. Once GitHub and a signed commit both work, delete any old private key file from `~/.ssh`: `ssh-keygen` signs with a leftover private key file when the agent has no key, so a passing signing test proves nothing while one exists.
+
+From a Mac signed in to 1Password you can load a box without signing in on it; the Mac's unlock is the approval:
+
+```bash
+op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh BOX 'SSH_AUTH_SOCK=/run/user/$(id -u)/ssh-agent ssh-add -'
+```
+
+Machines that reach your clusters also need the two host lists, which are 1Password notes. Skip this on Brev boxes; ssh ignores include files that do not exist.
+
+```bash
+umask 077
+op read "op://Personal/config.me/notesPlain" > ~/.ssh/config.me
+op read "op://nvidia/config.compute/notesPlain" > ~/.ssh/config.compute
+```
+
+`~/.ssh/config.local` belongs to Brev, so leave it alone. Never print or log key material.
 
 ## First-run conflicts and migration
 
