@@ -69,19 +69,17 @@ Private keys and host lists live in 1Password, not in this repo; the matching pu
 op account add --address my.1password.com   # first time only; asks for email, Secret Key, and password
 eval "$(op signin)"
 op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh-add -
-ssh-add -l                                   # shows the id_ed2551 fingerprint
 ssh -T git@github.com                        # greets you by name
+op signout
 ```
 
-If `ssh-add` rejects stdin, write the key to `/dev/shm`, add it, and `shred -u` it. Sign out with `op signout` once the key is loaded; the agent keeps it. Once GitHub and a signed commit both work, delete any old private key file from `~/.ssh`: `ssh-keygen` signs with a leftover private key file when the agent has no key, so a passing signing test proves nothing while one exists.
-
-From a Mac signed in to 1Password you can load a box without signing in on it; the Mac's unlock is the approval:
+From a Mac signed in to 1Password you can load a box without signing in on it:
 
 ```bash
 op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh BOX 'SSH_AUTH_SOCK=/run/user/$(id -u)/ssh-agent ssh-add -'
 ```
 
-Machines that reach your clusters also need the two host lists, which are 1Password notes. Skip this on Brev boxes; ssh ignores include files that do not exist.
+Machines that reach your clusters also need the two host lists, which are 1Password notes. Skip this on Brev boxes.
 
 ```bash
 umask 077
