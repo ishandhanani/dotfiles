@@ -70,18 +70,16 @@ op account add --address my.1password.com   # first time only; asks for email, S
 eval "$(op signin)"
 op read "op://Personal/id_ed2551/private key?ssh-format=openssh" | ssh-add -
 ssh -T git@github.com                        # greets you by name
-op signout
 ```
 
 Only machines that ssh to your own hosts or clusters need the two host lists, which are 1Password notes.
 
 ```bash
-umask 077
-op read "op://Personal/config.me/notesPlain" > ~/.ssh/config.me
-op read "op://nvidia/config.compute/notesPlain" > ~/.ssh/config.compute
+op read --out-file ~/.ssh/config.me --force "op://Personal/config.me/notesPlain"
+op read --out-file ~/.ssh/config.compute --force "op://nvidia/config.compute/notesPlain"
 ```
 
-`~/.ssh/config.brev` belongs to Brev, so leave it alone. Never print or log key material.
+Run `op signout` when you are done. `~/.ssh/config.brev` belongs to Brev, so leave it alone. Never print or log key material.
 
 ## First-run conflicts and migration
 
