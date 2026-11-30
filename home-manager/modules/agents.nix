@@ -61,44 +61,57 @@ in
       fi
 
       if [ "$(uname -s)-$(uname -m)" != "Linux-x86_64" ]; then
-        echo "⚠️ Codex from Aphoh/codex is only built for Linux x86-64, skipping"
+        echo "⚠️ Codex from ishandhanani/codex is only built for Linux x86-64, skipping"
         return 0
       fi
 
-      echo "📦 Installing Codex from Aphoh/codex..."
+      echo "📦 Installing Codex from ishandhanani/codex..."
 
       asset_suffix="linux-x86-64"
-      tags_output=$(curl -fsSL "https://api.github.com/repos/Aphoh/codex/tags?per_page=100" \
+      tags=$(curl -fsSL "https://api.github.com/repos/ishandhanani/codex/tags?per_page=100" \
         | ${pkgs.jq}/bin/jq -r '.[].name' \
         | grep '^enforce-us-v' \
-        | sort -rV \
-        | while IFS= read -r tag; do printf -- '-\t%s\n' "refs/tags/$tag"; done)
+        | sort -rV)
 
-      if [ -z "$tags_output" ]; then
+      if [ -z "$tags" ]; then
         echo "❌ No Codex releases found"
         exit 1
       fi
 
       tmp=$(mktemp -d)
       downloaded=0
-      while IFS=$'\t' read -r sha ref; do
-        tag=''${ref#refs/tags/}
+      while IFS= read -r tag; do
         tag_stripped=''${tag#enforce-us-v}
         version=$(echo "$tag_stripped" | cut -d- -f1)
         suffix=$(echo "$tag_stripped" | cut -s -d- -f2)
         suffix_part=''${suffix:+-$suffix}
         asset_name="codex-''${version}-enforce-us''${suffix_part}-''${asset_suffix}.tar.gz"
-        url="https://github.com/Aphoh/codex/releases/download/$tag/$asset_name"
 
-        echo "📦 Trying $asset_name..."
-        if curl -fsSL "$url" -o "$tmp/codex.tar.gz" 2>/dev/null; then
-          downloaded=1
-          break
+        release_body=$(curl -fsSL "https://api.github.com/repos/ishandhanani/codex/releases/tags/$tag" \
+          | ${pkgs.jq}/bin/jq -r '.body // empty')
+        expected_sha=$(printf '%s\n' "$release_body" | grep -F "$asset_name" | grep -oE '[0-9a-f]{64}' | head -n1)
+        if [ -z "$expected_sha" ]; then
+          echo "⚠️ No SHA-256 published for $asset_name, skipping $tag"
+          continue
         fi
-      done <<< "$tags_output"
+
+        url="https://github.com/ishandhanani/codex/releases/download/$tag/$asset_name"
+        echo "📦 Trying $asset_name..."
+        if ! curl -fsSL "$url" -o "$tmp/codex.tar.gz" 2>/dev/null; then
+          continue
+        fi
+        actual_sha=$(sha256sum "$tmp/codex.tar.gz" | cut -d' ' -f1)
+        if [ "$actual_sha" != "$expected_sha" ]; then
+          echo "❌ SHA-256 mismatch for $asset_name"
+          rm -rf "$tmp"
+          exit 1
+        fi
+        downloaded=1
+        break
+      done <<< "$tags"
 
       if [ "$downloaded" -ne 1 ]; then
-        echo "❌ No Codex asset found for $asset_suffix"
+        echo "❌ No SHA-verified Codex asset found for $asset_suffix"
         rm -rf "$tmp"
         exit 1
       fi
