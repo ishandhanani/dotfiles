@@ -282,7 +282,7 @@ ok "Wrote ~/.config/starship.toml"
 # ---------------------------------------------------------------------------
 info "Git config"
 git config --global user.name "Ishan Dhanani"
-git config --global user.email "ishandhanani@gmail.com"
+git config --global user.email "82981111+ishandhanani@users.noreply.github.com"
 git config --global core.editor "vim"
 git config --global core.fsmonitor true
 git config --global core.untrackedCache true

@@ -6,7 +6,7 @@
     
     # User information
     userName = "Ishan Dhanani";  # Update with your name
-    userEmail = "ishandhanani@gmail.com";  # Update with your email
+    userEmail = "82981111+ishandhanani@users.noreply.github.com";  # GitHub private address; no real email in commits
     
     # Core settings
     extraConfig = {
