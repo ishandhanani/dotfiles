@@ -49,7 +49,7 @@ On the first apply, Home Manager backs up an existing regular `~/.local/bin/brev
 
 ## GUI apps
 
-`scripts/mac-apps.tsv` lists Google Chrome, iTerm2, Raycast, Rectangle, Cursor, Tailscale, Ghostty, bb, 1Password, Slack, Linear, WeChat, and Codex. The installer uses public cask metadata to locate vendor downloads and verify published SHA-256 hashes. Apps with explicit `no_check` metadata report that verification is unavailable. Existing bundles in `/Applications` or `~/Applications` are left in place.
+`scripts/mac-apps.tsv` lists Google Chrome, iTerm2, Raycast, Rectangle, Cursor, Tailscale, Ghostty, bb, 1Password, Slack, Linear, WeChat, Codex, and Granola. The installer uses public cask metadata to locate vendor downloads and verify published SHA-256 hashes. Apps with explicit `no_check` metadata report that verification is unavailable. Existing bundles in `/Applications` or `~/Applications` are left in place.
 
 ```bash
 home-manager/scripts/install-mac-apps.sh --list       # Inventory; always succeeds if readable
