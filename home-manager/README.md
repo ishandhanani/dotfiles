@@ -72,7 +72,9 @@ op read "op://ssh/id_ed2551/private key?ssh-format=openssh" | ssh-add -
 ssh -T git@github.com                        # greets you by name
 ```
 
-Linux boxes that run agents unattended (devbox, workbox) load the key themselves. Give the box its own service account that can read only the `ssh` vault, store its token at `~/.config/op/ssh-agent-token`, then `make apply`. The `ssh-agent-load` user service loads the key whenever the agent starts and checks every 10 minutes. To cut a box off, delete its service account in 1Password.
+Linux boxes that run agents unattended (devbox, workbox) load the key themselves. Give the box its own service account that can read only the `ssh` vault, store its token at `~/.config/op/ssh-agent-token`, then `make apply`. The `ssh-agent-load` user service loads the key whenever the agent starts and checks every 10 minutes.
+
+Deleting a box's service account only stops future downloads; a key it already loaded keeps working. To retire a box you trust, also delete the token file and run `ssh-add -D` there. If a box may be compromised, assume the key was copied: generate a new key, replace it on GitHub (login and signing) and in every `authorized_keys` that trusts it, and delete the old one from 1Password.
 
 ```bash
 op service-account create <box>-ssh --vault ssh:read_items --raw \
