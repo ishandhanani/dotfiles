@@ -8,9 +8,9 @@ in
   # Brev must write to the included local file, not the Nix-managed config.
   home.sessionVariables.BREV_SSH_CONFIG_FILE = "${config.home.homeDirectory}/.ssh/config.brev";
 
-  # Private keys live in 1Password and are loaded into the system ssh-agent with `op`.
-  # Only public keys are kept on disk; config files reference these and the agent
-  # supplies the private halves.
+  # Private keys live only in 1Password (ssh vault). Only public keys are kept on disk;
+  # config files reference these and the agent supplies the private halves: the 1Password
+  # app on macOS, ssh-agent filled by ssh-agent-load (below) on Linux.
   home.file = {
     ".ssh/id_ed2551.pub".source = ../../ssh/id_ed2551.pub;
     ".ssh/id_ed25519.pub".source = ../../ssh/id_ed25519.pub;
