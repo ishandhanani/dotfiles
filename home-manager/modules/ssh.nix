@@ -88,4 +88,13 @@
     };
     Install.WantedBy = [ "timers.target" ];
   };
+
+  # bb installs its own user service, which would otherwise inherit the desktop's agent (GNOME
+  # keyring or gpg-agent) instead of the one above, so its threads could not sign commits.
+  xdg.configFile."systemd/user/bb-app.service.d/ssh-agent.conf" = lib.mkIf pkgs.stdenv.isLinux {
+    text = ''
+      [Service]
+      Environment=SSH_AUTH_SOCK=%t/ssh-agent
+    '';
+  };
 }
