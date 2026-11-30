@@ -94,7 +94,7 @@ Only machines that ssh to your own hosts or clusters need the two host lists, wh
 
 ```bash
 op read --out-file ~/.ssh/config.me --force "op://Personal/config.me/notesPlain"
-op read --out-file ~/.ssh/config.compute --force "op://nvidia/config.compute/notesPlain"
+op read --out-file ~/.ssh/config.compute --force "op://work/config.compute/notesPlain"
 ```
 
 Run `op signout` when you are done. `~/.ssh/config.brev` belongs to Brev, so leave it alone. Never print or log key material.
