@@ -30,8 +30,9 @@
 
       commit.gpgsign = true;
       gpg.format = "ssh";
-      # ssh-keygen signs with this key from the ssh-agent.
+      # Signs with this key from the agent: 1Password's on macOS (op-ssh-sign), the system ssh-agent on Linux.
       user.signingkey = "~/.ssh/id_ed2551.pub";
+      gpg.ssh.program = lib.mkIf pkgs.stdenv.isDarwin "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
 
       url = {
         "git@github.com:" = {

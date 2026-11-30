@@ -63,14 +63,22 @@ Chrome extensions come from `chrome/extensions.json` and use `normal_installed` 
 
 ## SSH keys
 
-Private keys and host lists live in 1Password, not in this repo; the matching public keys are linked from `ssh/`. Both keys live in the `ssh` vault: `id_ed2551` (GitHub login and commit signing) and `id_ed25519` (cluster logins). After `make apply`, and again after every reboot (the ssh-agent holds keys only in memory), load them into the system ssh-agent. Signing in to `op` is the only step that needs you; an agent can run the rest.
+Private keys and host lists live in 1Password, not in this repo; the matching public keys are linked from `ssh/`. Both keys live in the `ssh` vault: `id_ed2551` (GitHub login and commit signing) and `id_ed25519` (cluster logins).
+
+On macOS the 1Password app is the SSH agent, so keys never leave it and nothing needs reloading after a reboot. `make apply` points ssh, `SSH_AUTH_SOCK` and git signing (`op-ssh-sign`) at it and writes `~/.config/1Password/ssh/agent.toml` to offer the two keys. Once per machine, turn on Settings → Developer → Use the SSH agent in the app. Use is approved with Touch ID.
+
+```bash
+ssh-add -l                                   # lists both keys from 1Password
+ssh -T git@github.com                        # greets you by name
+```
+
+Linux without a service-account token (below) has no 1Password app, so load the keys into its ssh-agent by hand after `make apply` and after every reboot:
 
 ```bash
 op account add --address my.1password.com   # first time only; asks for email, Secret Key, and password
 eval "$(op signin)"
 op read "op://ssh/id_ed2551/private key?ssh-format=openssh" | ssh-add -
 op read "op://ssh/id_ed25519/private key?ssh-format=openssh" | ssh-add -
-ssh -T git@github.com                        # greets you by name
 ```
 
 Linux boxes that run agents unattended (devbox, workbox) load both keys themselves. Give the box its own service account that can read only the `ssh` vault, store its token at `~/.config/op/ssh-agent-token`, then `make apply`. The `ssh-agent-load` user service loads them whenever the agent starts and checks every 10 minutes.

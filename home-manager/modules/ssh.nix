@@ -1,5 +1,9 @@
 { config, pkgs, lib, ... }:
 
+let
+  # On macOS the 1Password app is the agent: keys never leave it, and use is approved with Touch ID.
+  onePasswordAgent = "${config.home.homeDirectory}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";
+in
 {
   # Brev must write to the included local file, not the Nix-managed config.
   home.sessionVariables.BREV_SSH_CONFIG_FILE = "${config.home.homeDirectory}/.ssh/config.brev";
@@ -36,6 +40,7 @@
         controlMaster = "auto";
         controlPath = "~/.ssh/sockets/%r@%h-%p";
         controlPersist = "600";
+        identityAgent = lib.mkIf pkgs.stdenv.isDarwin "\"${onePasswordAgent}\"";
       };
       "github.com" = {
         hostname = "github.com";
@@ -51,7 +56,23 @@
     mkdir -p ~/.ssh/sockets
   '';
 
-  # macOS already runs a launchd ssh-agent; Linux needs its own.
+  # macOS: ssh-add, git signing and anything else that reads SSH_AUTH_SOCK talk to 1Password too.
+  home.sessionVariables.SSH_AUTH_SOCK = lib.mkIf pkgs.stdenv.isDarwin onePasswordAgent;
+
+  # Which keys the 1Password agent offers, in this order.
+  xdg.configFile."1Password/ssh/agent.toml" = lib.mkIf pkgs.stdenv.isDarwin {
+    text = ''
+      [[ssh-keys]]
+      item = "id_ed2551"
+      vault = "ssh"
+
+      [[ssh-keys]]
+      item = "id_ed25519"
+      vault = "ssh"
+    '';
+  };
+
+  # Linux boxes have no 1Password app, so they run their own agent and fill it below.
   services.ssh-agent.enable = pkgs.stdenv.isLinux;
 
   # A Linux box with ~/.config/op/ssh-agent-token (a 1Password service account that can read only
