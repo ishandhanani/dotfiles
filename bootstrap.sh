@@ -46,7 +46,7 @@ if command -v starship &>/dev/null; then
   ok "starship already installed"
 else
   mkdir -p "$HOME/.local/bin"
-  curl -sS https://starship.rs/install.sh | sh -s -- -y -b "$HOME/.local/bin"
+  curl -fsS https://starship.rs/install.sh | sh -s -- -y -b "$HOME/.local/bin"
   ok "starship installed"
 fi
 
@@ -222,7 +222,7 @@ alias m="make"
 alias cat="bat --style=plain --paging=never"
 
 # Networking
-alias myip="curl -s icanhazip.com"
+alias myip="curl -s https://icanhazip.com"
 
 # venv
 alias venv="source .venv/bin/activate"
