@@ -63,16 +63,17 @@ Chrome extensions come from `chrome/extensions.json` and use `normal_installed` 
 
 ## SSH keys
 
-Private keys and host lists live in 1Password, not in this repo; the matching public keys are linked from `ssh/`. The signing and login key is `id_ed2551` in the `ssh` vault. After `make apply`, and again after every reboot (the ssh-agent holds the key only in memory), load the key into the system ssh-agent. Signing in to `op` is the only step that needs you; an agent can run the rest.
+Private keys and host lists live in 1Password, not in this repo; the matching public keys are linked from `ssh/`. Both keys live in the `ssh` vault: `id_ed2551` (GitHub login and commit signing) and `id_ed25519` (cluster logins). After `make apply`, and again after every reboot (the ssh-agent holds keys only in memory), load them into the system ssh-agent. Signing in to `op` is the only step that needs you; an agent can run the rest.
 
 ```bash
 op account add --address my.1password.com   # first time only; asks for email, Secret Key, and password
 eval "$(op signin)"
 op read "op://ssh/id_ed2551/private key?ssh-format=openssh" | ssh-add -
+op read "op://ssh/id_ed25519/private key?ssh-format=openssh" | ssh-add -
 ssh -T git@github.com                        # greets you by name
 ```
 
-Linux boxes that run agents unattended (devbox, workbox) load the key themselves. Give the box its own service account that can read only the `ssh` vault, store its token at `~/.config/op/ssh-agent-token`, then `make apply`. The `ssh-agent-load` user service loads the key whenever the agent starts and checks every 10 minutes.
+Linux boxes that run agents unattended (devbox, workbox) load both keys themselves. Give the box its own service account that can read only the `ssh` vault, store its token at `~/.config/op/ssh-agent-token`, then `make apply`. The `ssh-agent-load` user service loads them whenever the agent starts and checks every 10 minutes.
 
 Deleting a box's service account only stops future downloads; a key it already loaded keeps working. To retire a box you trust, also delete the token file and run `ssh-add -D` there. If a box may be compromised, assume the key was copied: generate a new key, replace it on GitHub (login and signing) and in every `authorized_keys` that trusts it, and delete the old one from 1Password.
 

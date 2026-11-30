@@ -70,11 +70,14 @@
       ExecStart = toString (pkgs.writeShellScript "ssh-agent-load" ''
         set -euo pipefail
         for _ in $(${pkgs.coreutils}/bin/seq 20); do [ -S "$SSH_AUTH_SOCK" ] && break; ${pkgs.coreutils}/bin/sleep 0.5; done
-        key="$(${pkgs.coreutils}/bin/cut -d' ' -f2 "$HOME/.ssh/id_ed2551.pub")"
-        ${pkgs.openssh}/bin/ssh-add -L 2>/dev/null | ${pkgs.gnugrep}/bin/grep -qF "$key" && exit 0
-        OP_SERVICE_ACCOUNT_TOKEN="$(${pkgs.coreutils}/bin/cat "$HOME/.config/op/ssh-agent-token")" \
-          ${pkgs._1password-cli}/bin/op read "op://ssh/id_ed2551/private key?ssh-format=openssh" \
-          | ${pkgs.openssh}/bin/ssh-add -q -
+        export OP_SERVICE_ACCOUNT_TOKEN="$(${pkgs.coreutils}/bin/cat "$HOME/.config/op/ssh-agent-token")"
+        # Each key is an item of the same name in the ssh vault, with its public half linked above.
+        for name in id_ed2551 id_ed25519; do
+          key="$(${pkgs.coreutils}/bin/cut -d' ' -f2 "$HOME/.ssh/$name.pub")"
+          ${pkgs.openssh}/bin/ssh-add -L 2>/dev/null | ${pkgs.gnugrep}/bin/grep -qF "$key" && continue
+          ${pkgs._1password-cli}/bin/op read "op://ssh/$name/private key?ssh-format=openssh" \
+            | ${pkgs.openssh}/bin/ssh-add -q -
+        done
       '');
     };
     Install.WantedBy = [ "ssh-agent.service" ];
@@ -87,5 +90,14 @@
       OnUnitActiveSec = "10min";
     };
     Install.WantedBy = [ "timers.target" ];
+  };
+
+  # bb installs its own user service, which would otherwise inherit the desktop's agent (GNOME
+  # keyring or gpg-agent) instead of the one above, so its threads could not sign commits.
+  xdg.configFile."systemd/user/bb-app.service.d/ssh-agent.conf" = lib.mkIf pkgs.stdenv.isLinux {
+    text = ''
+      [Service]
+      Environment=SSH_AUTH_SOCK=%t/ssh-agent
+    '';
   };
 }
