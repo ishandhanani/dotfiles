@@ -53,4 +53,39 @@
 
   # macOS already runs a launchd ssh-agent; Linux needs its own.
   services.ssh-agent.enable = pkgs.stdenv.isLinux;
+
+  # A Linux box with ~/.config/op/ssh-agent-token (a 1Password service account that can read only
+  # the ssh vault) loads the key into its agent by itself: whenever the agent starts, and every
+  # 10 minutes in case a restart emptied it. The key goes from op straight into the agent's memory.
+  systemd.user.services.ssh-agent-load = lib.mkIf pkgs.stdenv.isLinux {
+    Unit = {
+      Description = "Load SSH keys from 1Password into the ssh-agent";
+      After = [ "ssh-agent.service" ];
+      Requires = [ "ssh-agent.service" ];
+      ConditionPathExists = "%h/.config/op/ssh-agent-token";
+    };
+    Service = {
+      Type = "oneshot";
+      Environment = "SSH_AUTH_SOCK=%t/ssh-agent";
+      ExecStart = toString (pkgs.writeShellScript "ssh-agent-load" ''
+        set -euo pipefail
+        for _ in $(${pkgs.coreutils}/bin/seq 20); do [ -S "$SSH_AUTH_SOCK" ] && break; ${pkgs.coreutils}/bin/sleep 0.5; done
+        key="$(${pkgs.coreutils}/bin/cut -d' ' -f2 "$HOME/.ssh/id_ed2551.pub")"
+        ${pkgs.openssh}/bin/ssh-add -L 2>/dev/null | ${pkgs.gnugrep}/bin/grep -qF "$key" && exit 0
+        OP_SERVICE_ACCOUNT_TOKEN="$(${pkgs.coreutils}/bin/cat "$HOME/.config/op/ssh-agent-token")" \
+          ${pkgs._1password-cli}/bin/op read "op://ssh/id_ed2551/private key?ssh-format=openssh" \
+          | ${pkgs.openssh}/bin/ssh-add -q -
+      '');
+    };
+    Install.WantedBy = [ "ssh-agent.service" ];
+  };
+
+  systemd.user.timers.ssh-agent-load = lib.mkIf pkgs.stdenv.isLinux {
+    Unit.Description = "Reload SSH keys from 1Password if the ssh-agent lost them";
+    Timer = {
+      OnStartupSec = "1min";
+      OnUnitActiveSec = "10min";
+    };
+    Install.WantedBy = [ "timers.target" ];
+  };
 }
