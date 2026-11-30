@@ -1,12 +1,12 @@
 ---
 name: codex-install-from-patch
-description: Install a patched Codex CLI (and desktop app on macOS) from a GitHub release or source. Run only when explicitly invoked.
+description: Install a patched Codex CLI from a GitHub release or source. Run only when explicitly invoked.
 user-invocable: true
 ---
 
 # Codex Install From Patch
 
-Install a Codex fork (e.g. `Aphoh/codex` `enforce-us` releases) on macOS Apple Silicon or Linux, replacing the current `codex` CLI and any bundled desktop app.
+Install a Codex fork (e.g. `ishandhanani/codex` `enforce-us` releases) on macOS Apple Silicon or Linux, replacing the current `codex` CLI. This skill never touches the Codex desktop app.
 
 ## Invocation policy (hard rule)
 
@@ -15,13 +15,13 @@ Run this ONLY when the user explicitly invokes `/codex-install-from-patch`. Do n
 ## Inputs
 
 Ask the user for (or infer from their message):
-- **Source ref**: a release-tag URL (e.g. `https://github.com/Aphoh/codex/releases/tag/enforce-us-v0.142.2`), or `owner/repo` + tag/branch/commit. From a release URL, derive `owner/repo` and the tag.
+- **Source ref**: a release-tag URL (e.g. `https://github.com/ishandhanani/codex/releases/tag/enforce-us-v0.166.0`), or `owner/repo` + tag/branch/commit. From a release URL, derive `owner/repo` and the tag.
 
 ## Preconditions / assumptions
 
 - A fresh build directory for each installation. Preserve prior build directories because they can contain restore backups; record the selected path in the handoff.
 - Backups go in `$BUILD_DIR/backups/`.
-- On macOS: Apple Silicon (`uname -m` = `arm64`), macOS, Rust toolchain, `/Applications/Codex.app` Electron app.
+- On macOS: Apple Silicon (`uname -m` = `arm64`), macOS, Rust toolchain.
 - On Linux: `~/.local/bin/codex` (or `which codex`), x86-64 or aarch64, `gh` or `curl` available. `~/.local/bin/codex-code-mode-host` is installed alongside `codex` if the release ships it.
 
 ## Platform detection
@@ -38,10 +38,7 @@ Run `uname -s` and `uname -m` first. Support matrix:
 uname -m
 which codex && codex --version
 file "$(which codex)"
-/Applications/Codex.app/Contents/Resources/codex --version
-codesign -dv /Applications/Codex.app 2>&1 | grep -E "Identifier|flags|TeamIdentifier"
 ```
-Confirm the fork version is the SAME generation as the bundled CLI. A large mismatch risks an app-server protocol break — warn the user.
 
 ### 1. Build from source
 ```
@@ -63,39 +60,6 @@ codesign --force --sign - ~/.local/bin/codex
 ~/.local/bin/codex --version
 ```
 
-### 3. Patch the desktop app
-Quit the desktop app only when authorized; otherwise prepare the binary and backup plan, then ask.
-```
-osascript -e 'tell application "Codex" to quit'
-# wait for exit; force-kill only if it hangs
-```
-Swap the embedded binary and move the backup OUT of the bundle:
-```
-RES=/Applications/Codex.app/Contents/Resources/codex
-mkdir -p "$BUILD_DIR/backups"
-cp -p "$RES" "$BUILD_DIR/backups"/codex.bak-<BUNDLEDVER>
-cp "$BIN" "$RES" && chmod +x "$RES"
-```
-
-### 4. Re-sign the whole bundle
-Modifying a sealed resource invalidates the app signature. Re-sign inside-out, ad-hoc, and strip restricted entitlements.
-- `codesign --deep` alone leaves nested frameworks invalid — sign each component explicitly, deepest first.
-- Do NOT preserve `requirements` (the original pins OpenAI's Team ID). Let codesign generate a fresh designated requirement.
-- Strip restricted entitlements (`com.apple.application-identifier`, `com.apple.developer.team-identifier`, `com.apple.security.application-groups`, `keychain-access-groups`). Ad-hoc signatures carrying these are killed by AMFI at launch. Keep capability entitlements (jit, camera, mic, network, file access).
-```
-bash <SKILL_DIR>/resign-app.sh
-```
-It ends with `codesign --verify --deep --strict /Applications/Codex.app` → expect `VERIFY_OK` and "satisfies its Designated Requirement".
-
-### 5. Launch and verify
-```
-xattr -dr com.apple.quarantine /Applications/Codex.app 2>/dev/null
-open -a /Applications/Codex.app
-pgrep -fl "Codex.app/Contents/MacOS/Codex"
-pgrep -fl "Codex.app/Contents/Resources/codex app-server"
-```
-Success = main process stable + a `Resources/codex app-server` child + renderer/GPU helpers up.
-
 ## Linux path
 
 ### 0. Recon
@@ -106,14 +70,19 @@ file "$(which codex)"
 ```
 
 ### 1. Download the release asset
-Use `gh release download` if authenticated; otherwise `curl -L`. Derive the asset name from the tag and architecture, e.g. `codex-0.156.1-enforce-us-linux-x86-64.tar.gz`.
+Use `gh release download` if authenticated; otherwise `curl -L`. Derive the asset name from the tag and architecture, e.g. `codex-0.166.0-enforce-us-linux-x86-64.tar.gz`.
 ```
 BUILD_DIR=$(mktemp -d "$HOME/codex-install.XXXXXX")
 cd "$BUILD_DIR"
 gh release download <TAG> --repo <OWNER>/<REPO> --pattern '*linux-x86-64.tar.gz'
 # or aarch64: --pattern '*linux-aarch64.tar.gz'
 ```
-Verify the SHA-256 from the release body. Extract the archive and confirm the binaries:
+Verify the SHA-256 from the release body before extracting. The body lists one SHA-256 per asset:
+```
+grep -F '<asset-name>' <release-body> | grep -oE '[0-9a-f]{64}' | head -n1
+sha256sum codex-*.tar.gz
+```
+Abort on any mismatch or missing hash. Extract the archive and confirm the binaries:
 ```
 tar -xzf codex-*.tar.gz
 ./codex --version
@@ -153,21 +122,18 @@ Set `BUILD_DIR` to the recorded installation directory containing the matching b
 ### macOS
 ```
 cp "$BUILD_DIR/backups/cli-original" ~/.local/bin/codex
-cp "$BUILD_DIR/backups"/codex.bak-<BUNDLEDVER> /Applications/Codex.app/Contents/Resources/codex
-# then reinstall the app (clean signature) or re-run resign-app.sh
+codesign --force --sign - ~/.local/bin/codex
 ```
 
 ### Linux
 ```
 cp "$BUILD_DIR/backups/codex" ~/.local/bin/codex
 cp "$BUILD_DIR/backups/codex-code-mode-host" ~/.local/bin/codex-code-mode-host 2>/dev/null || true
-chmod +x ~/.local/bin/codex ~/.local/bin/codex-code-mode-host 2>/dev/null
+chmod +x ~/.local/bin/codex ~/.local/bin/codex-code-mode-host 2>/dev/null || true
 ```
 
 ## Caveats to tell the user
 
-- **macOS re-login**: stripping `keychain-access-groups` cuts the app off from the OpenAI keychain group; sign in again if it shows logged out. CLI auth (`~/.codex/auth.json`) is unaffected.
-- **macOS computer-use**: stripping the `CUAService` app-group breaks that IPC; the computer-use feature may not work. Core chat/agent does.
-- **macOS auto-update reverts it**: Sparkle (app) or a CLI reinstall overwrites these with official builds. Re-run build + `resign-app.sh` after any update.
 - **Linux active inodes**: running `codex` processes continue on the old binary until they exit. New launches pick up the new version.
 - **Linux supervisors**: `cortexd`, agent-dashboard bridges, or systemd units may respawn `codex` automatically. Restart the supervisor (or the whole service) to roll over.
+- **The desktop app is untouched**: if `/Applications/Codex.app` is installed, it keeps its bundled CLI and its own signature; only `~/.local/bin/codex` changes.
