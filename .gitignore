@@ -1,0 +1,16 @@
+# Secret-shaped files - never commit these to a public repo.
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# SSH private material (public keys stay tracked).
+ssh/id_rsa
+ssh/id_dsa
+ssh/id_ecdsa
+ssh/id_ecdsakey
+ssh/id_ed25519
+ssh/config.me
+ssh/config.compute
