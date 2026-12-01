@@ -20,6 +20,8 @@ One login (Entra OAuth, cached) is shared by all of these CLIs. Pick the tool, t
 | Distribution lists: members, memberships | `dl-cli` | querying-distribution-lists |
 | Auth errors, expired tokens, hangs | any | authenticating-entra-device-code |
 
+Slack and Google Drive: use the Claude connectors (Slack, Google Drive MCP), not `slack-cli`/`gdrive-cli`. Those CLIs go through NVIDIA's internal MaaS gateway and do not work off-VPN (for example on the devbox).
+
 The per-CLI skills ship inside each CLI and are not tracked here. Install or refresh them with `for c in outlook calendar meeting teams onedrive onenote sharepoint dl; do ~/.local/bin/$c-cli skills sync; done`.
 
 ## Always
