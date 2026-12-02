@@ -1,16 +1,16 @@
 ---
 name: dynamo-modal-build
-description: Build and test Dynamo on Modal instead of on the host, with one cache shared by every agent and machine. Two pieces: wheel builds (ai_dynamo_runtime via maturin) and cargo commands (check, clippy, test, tree, metadata) for any worktree. Use for rebuilding wheels, running Rust checks or tests without a local target dir, and whenever several agents build Dynamo at once.
+description: Build and test Dynamo on Modal instead of on the host, with one cache shared by every agent and machine. Two pieces: wheel builds (ai_dynamo_runtime via maturin) and compiling cargo commands (check, clippy, test, nextest) for any worktree. Use for rebuilding wheels, running Rust checks or tests without a local target dir, and whenever several agents build Dynamo at once.
 ---
 
 # Dynamo builds on Modal
 
-Run Dynamo's Rust builds on Modal. The host keeps no `target/` dir and needs no Rust toolchain. Every caller shares one cache, so a crate compiled for one agent is not compiled again for the next.
+Run Dynamo's compiling Rust builds on Modal. The host keeps no `target/` dir and runs non-compiling checks (`cargo fmt`, `cargo metadata`, `cargo tree`, `cargo machete`) locally. Every caller shares one cache, so a crate compiled for one agent is not compiled again for the next.
 
 | You want | Use | Reference |
 |---|---|---|
 | An `ai_dynamo_runtime` wheel to install into a venv | `dynamo_build.py` | [references/wheel.md](references/wheel.md) |
-| `cargo check`, `clippy`, `test`, `tree`, `metadata` for a worktree | `dynamo_cargo.py` | [references/cargo.md](references/cargo.md) |
+| `cargo check`, `clippy`, `test`, `nextest` for a worktree | `dynamo_cargo.py` | [references/cargo.md](references/cargo.md) |
 
 Read the reference for the piece you need before running it.
 

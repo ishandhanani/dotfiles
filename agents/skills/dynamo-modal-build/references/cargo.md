@@ -57,6 +57,20 @@ caller C (1-shot)     ──┘   dynamo-cargo          └─ scratch: shared s
 - **Avoid `--all-targets` and `--workspace` in the inner loop:** Over a week of factory runs, `--all-targets` accounted for 57% of total build time and `lib/bindings/python` accounted for 40%. Run narrow `-p <crate> --lib` checks while iterating and one full `clippy --workspace --all-targets` + `lib/bindings/python` pass before pushing.
 - **Batch test targets:** Pass `--test a --test b --test c` (or `cargo nextest run -p <crate> --test a --test b`) in one Cargo invocation instead of a shell `for` loop.
 
+### Flags & recompile traps
+
+| Flag / env | Effect on cache & build time | Rule |
+|---|---|---|
+| `--lib` / `--test <name>` | Builds only the unit test or named integration test binary | Default in the inner edit loop |
+| `--all-targets` | Builds all ~44 test binaries, examples, and benches (57% of weekly build time) | Only once at the pre-push gate (or on a single narrow crate) |
+| `--workspace` | Rebuilds every crate and test target across the workspace | Reserve for final pre-push gate or cross-crate API refactors |
+| `--features ...` / `--all-features` | Creates a distinct Cargo feature unification set (~500 `sccache` fetches + workspace recompile, ~150s+) | Run only when you changed feature-gated code; don't toggle back and forth mid-loop |
+| Switching `-p` sets | Different `-p` combinations unify features differently (e.g., sidecars vs `dynamo-llm`) | Keep one consistent `-p` set while iterating (for sidecars, use the single sidecar `-p` set in `AGENTS.md`) |
+| `--no-deps` on `clippy` | Prevents clippy from re-linting registry dependencies | Always pass `cargo clippy --locked --no-deps ...` |
+| `--locked` | Prevents Cargo from mutating `Cargo.lock` remotely | Always pass `--locked` on checks, clippy, and tests |
+| `--release` / `--profile profiling` | Separate profile directory and full uncached optimization pass | Never for routine dev/unit tests; only for perf work or wheels (`dynamo_build.py`) |
+| `RUSTFLAGS=...` / `CARGO_INCREMENTAL=0` | Replaces image `RUSTFLAGS` (rebuilds every dep) or disables incremental (4.7x slower `dynamo-llm` tests) | Never override in dev commands |
+
 ## Maintenance
 
 ```bash
