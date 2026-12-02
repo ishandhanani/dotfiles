@@ -20,7 +20,7 @@ Both pieces use the Modal volume `dynamo-build-cache` in the `nvidia` workspace,
 
 - `sccache`: compiled registry dependencies, shared across branches, agents and machines.
 - Wheel builds: the baseline source tree and warm layer that are baked into the wheel image.
-- Cargo commands: the cargo registry and a base snapshot (sources plus target dir) that new slots start from.
+- Cargo commands: the cargo registry and a base snapshot (sources plus `/build/target` and `/build/target-py`) that new slots start from. A nightly BB automation refreshes the base snapshot from `origin/main`.
 
 ## Prerequisites
 
@@ -29,7 +29,9 @@ Both pieces use the Modal volume `dynamo-build-cache` in the `nvidia` workspace,
 
 ## Rules
 
-- Do not run `cargo build`, `cargo test` or `maturin` on the host when Modal is available. A full Dynamo target dir is 25 to 70 GB.
+- Do not run `cargo build`, `cargo test`, `cargo clippy`, or `maturin` on the host when Modal is available. A full Dynamo target dir is 25 to 70 GB.
+- Run non-compiling checks **locally** when the toolchain is installed on the host: `cargo fmt --all -- --check`, `cargo metadata`, `cargo tree`, and `cargo machete` do not need to wake a 32-vCPU Modal container.
 - Do not create a Modal app per run for cargo work. `dynamo_cargo.py` calls one deployed app; if it reports the app is missing, deploy it once with `modal deploy <skill-dir>/dynamo_cargo.py`.
-- One slot per worktree (the default). Agents that share a worktree share its slot and take turns.
-- Read results from the log file the script names, not from a live stream.
+- One slot per active worktree (the default). For 1–2 shot checks or PR reviews, set `DYNAMO_CARGO_SLOT=scratch` instead of minting a new slot (which pays a base restore + 8-min idle window).
+- Keep the inner edit loop narrow (`cargo check -p <crate>`, `cargo nextest run -p <crate> --lib ...` or batched `--test a --test b`). Reserve `--workspace --all-targets`, full `clippy --workspace`, and `lib/bindings/python` for a single pre-push gate.
+- Read results from the log file the script names, not from a live stream. Inspect weekly Modal usage and cache hit rates with `<skill-dir>/dynamo_cargo.py --stats [days]`.
