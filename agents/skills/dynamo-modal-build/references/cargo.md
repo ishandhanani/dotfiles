@@ -1,77 +1,79 @@
 # Cargo commands
 
-`dynamo_cargo.py` runs any shell command for a Dynamo worktree on Modal: `cargo check`, `clippy`, `test`, `tree`, `metadata`, or several chained with `&&`. One deployed app, `dynamo-cargo`, serves every caller, so no app is created per run.
+`dynamo_cargo.py` runs compiling Rust commands for a Dynamo worktree on Modal: `cargo check`, `clippy`, `test`, `nextest`, or several chained with `&&`. One deployed app, `dynamo-cargo`, serves every caller, so no app is created per run.
+
+Run non-compiling checks (`cargo fmt --all -- --check`, `cargo metadata`, `cargo tree`, `cargo machete`) **locally** when `cargo`/`rustfmt` are on the host instead of waking a 32-vCPU Modal container.
 
 ## Run
 
 ```bash
-DYNAMO_SRC=/path/to/worktree <skill-dir>/dynamo_cargo.py "cargo check --workspace --all-targets && cargo test -p dynamo-llm --no-fail-fast"
+# Inner edit loop: stay narrow on the touched crate
+DYNAMO_SRC=/path/to/worktree <skill-dir>/dynamo_cargo.py "cargo check -p dynamo-llm && cargo nextest run -p dynamo-llm --lib -E 'test(http::)'"
+
+# Batch multiple integration tests in ONE cargo invocation (never a bash for-loop of cargo test)
+DYNAMO_SRC=/path/to/worktree <skill-dir>/dynamo_cargo.py "cargo nextest run -p dynamo-llm --test http-service --test http_metrics"
+
+# Pre-push gate: workspace clippy + bindings once before pushing
+DYNAMO_SRC=/path/to/worktree <skill-dir>/dynamo_cargo.py "cargo clippy --locked --no-deps --workspace --all-targets -- -D warnings && (cd lib/bindings/python && cargo check --locked)"
+
+# One-off check or PR review: reuse the shared scratch slot instead of minting a new container
+DYNAMO_SRC=/path/to/worktree DYNAMO_CARGO_SLOT=scratch <skill-dir>/dynamo_cargo.py "cargo test -p dynamo-kv-router --lib"
 ```
 
-- The command runs with `bash -c` in `/src/dynamo`, so `cd lib/bindings/python && cargo check --locked` works.
+- The command runs with `bash -c` in `/src/dynamo`. A `/usr/local/bin/cargo` wrapper automatically routes `lib/bindings/python` commands to `/build/target-py` and root workspace commands to `/build/target`, so checking bindings never thrashes the main workspace's target dir.
+- `cargo-nextest` (`0.9.152`) is installed in the image; prefer `cargo nextest run` over `cargo test` for faster parallel test execution and clean failure output.
 - The complete output goes to a log file (default `/tmp/dynamo_cargo.<slot>.<random>.log`, unique per call, or `DYNAMO_CARGO_LOG`). The script prints the path. There is no live stream.
+- Every run appends a JSONL telemetry record to `~/.cache/dynamo-modal-build/runs.jsonl`. Summarize usage, estimated active/idle cost, and `sccache` hit rates with `<skill-dir>/dynamo_cargo.py --stats [days]`.
 - The script's exit code is the remote command's exit code.
 - What is sent: tracked plus untracked non-ignored files, minus top-level `recipes/`, `docs/`, `benchmarks/`, `container/`. Uncommitted edits are included, so the run reflects the working tree, not `HEAD`.
 
 | Variable | Meaning | Default |
 |---|---|---|
 | `DYNAMO_SRC` | Worktree to build | `~/dynamo` |
-| `DYNAMO_CARGO_SLOT` | Slot name | basename of `DYNAMO_SRC` |
+| `DYNAMO_CARGO_SLOT` | Slot name (`scratch` for 1–2 shot checks) | basename of `DYNAMO_SRC` |
 | `DYNAMO_CARGO_LOG` | Where the complete output is written | `/tmp/dynamo_cargo.<slot>.<random>.log` |
+| `DYNAMO_BASE_CLEAN` | Set to `1` with `--refresh-base` to wipe target dirs before rebuilding | unset |
 
 ## How it stays warm
 
 ```text
-caller A (worktree x) ──┐                         ┌─ slot x: container with /src/dynamo + /build/target
-caller B (worktree y) ──┼─> deployed app ─────────┼─ slot y: container with /src/dynamo + /build/target
-caller C (worktree x) ──┘   dynamo-cargo          └─ ...
+caller A (worktree x) ──┐                         ┌─ slot x: /src/dynamo + /build/target + /build/target-py
+caller B (worktree y) ──┼─> deployed app ─────────┼─ slot y: /src/dynamo + /build/target + /build/target-py
+caller C (1-shot)     ──┘   dynamo-cargo          └─ scratch: shared slot for one-off checks
                                   │
                                   └─ volume dynamo-build-cache: sccache, cargo registry, base snapshot
 ```
 
-- **Slot.** A name, by default the worktree directory name. Each slot is one container that keeps its source tree and target dir on local NVMe between calls. Calls to one slot run one at a time; calls to different slots run in parallel.
-- **Sync.** Each call syncs the worktree by checksum. Only files whose content changed get a new mtime, so cargo rebuilds only what depends on them. Files that the build generates inside the tree are left alone; files you delete from the worktree are deleted remotely.
-- **Incremental.** Workspace crates build incrementally. Registry dependencies come from the shared `sccache`.
-- **Base snapshot.** A new slot, or one whose container stopped, restores the shared snapshot of a built tree and then syncs to the caller's worktree, so it rebuilds only the difference.
-- **Idle.** A slot's container stops after 20 idle minutes. Containers are billed while idle.
+- **Slot.** A name, by default the worktree directory name. Each slot is one 32-vCPU / 64 GiB container that keeps its source tree and target dirs on local NVMe between calls. Calls to one slot run one at a time; calls to different slots run in parallel.
+- **Sync.** Each call syncs the worktree by checksum. Only files whose content changed get a new mtime, so cargo rebuilds only what depends on them. Files that the build generates inside the tree are left alone; files you delete from the worktree are deleted remotely using `/build/dynamo_sync_manifest`.
+- **Incremental + `sccache`.** Workspace crates build incrementally (`CARGO_INCREMENTAL` stays unset — see benchmark below). Registry dependencies come from the shared `sccache` (~98.8% hit rate). When a run has `0` cache misses, `sccache` stays hot in RAM and the volume commit is skipped.
+- **Base snapshot.** A new slot, or one whose container stopped, restores the shared snapshot of a built `main` tree (`/build/target`, `/build/target-py`, `/src/dynamo`, manifest) and syncs only the delta. Refreshed nightly via BB automation (`--refresh-base`).
+- **Idle.** A slot's container stops after 8 idle minutes (`scaledown_window=480`). Containers are billed while idle (`$1.93/hr`).
 
-## Measured
+## Performance rules (measured)
 
-On the `dynamo-llm` test cycle (`cargo test -p dynamo-llm`), 32 vCPU:
-
-| Situation | Build | Tests |
-|---|---|---|
-| Cold container, no base snapshot | 406 s | 101 s |
-| Nothing changed | 1 s | 97 s |
-| One-line edit in `dynamo-llm` | 38 s | 96 s |
-| One-line edit in `dynamo-http-server` | 41 s | 96 s |
-
-New slot, starting from the base snapshot (12.3 GB compressed; the target dir is 40 GB with test, check and clippy artifacts):
-
-| Step | Time |
-|---|---|
-| Restore the base snapshot | 88 to 102 s |
-| Build an unchanged tree after the restore (test build plus workspace check) | 7 to 14 s |
-| Save a base snapshot | 82 to 114 s |
-| Build the base from nothing: test build, workspace check, clippy | 307 s + 199 s + 204 s |
-
-A fresh container per run, the previous approach, took 390 to 460 s every time: `dynamo-llm` is about 360k lines in one crate, and neither its library after an edit nor its test executable can come from `sccache`.
+- **Keep `CARGO_INCREMENTAL` unset for dev slots:** Benchmarked on `origin/main` (`0fd80f5d70`, 32 vCPU): `CARGO_INCREMENTAL=0` was 15% faster on a cold full workspace build (`1513s` vs `1774s`) and 56% smaller on disk (`10.4G` vs `23.7G`), but made a warm 1-line edit `cargo test -p dynamo-llm --lib --no-run` **4.7x slower** (`180s` vs `38s`).
+- **Stay on one `-p` feature-unification shape while iterating:** Flip-flopping between `cargo check --workspace`, `cargo check -p dynamo-state-sync`, and `cargo check -p dynamo-llm` changes Cargo's feature unification set and forces ~500 `sccache` fetches over the volume (~150s even at 100% cache hit rate).
+- **Avoid `--all-targets` and `--workspace` in the inner loop:** Over a week of factory runs, `--all-targets` accounted for 57% of total build time and `lib/bindings/python` accounted for 40%. Run narrow `-p <crate> --lib` checks while iterating and one full `clippy --workspace --all-targets` + `lib/bindings/python` pass before pushing.
+- **Batch test targets:** Pass `--test a --test b --test c` (or `cargo nextest run -p <crate> --test a --test b`) in one Cargo invocation instead of a shell `for` loop.
 
 ## Maintenance
 
 ```bash
-modal deploy <skill-dir>/dynamo_cargo.py                              # once, and after editing the script
-DYNAMO_SRC=<worktree on main> <skill-dir>/dynamo_cargo.py --save-base  # refresh the shared base snapshot from this slot
-DYNAMO_SRC=<worktree> <skill-dir>/dynamo_cargo.py --reset              # delete this slot's tree and target dir
+modal deploy <skill-dir>/dynamo_cargo.py                                     # once, and after editing the script
+DYNAMO_SRC=<worktree on main> <skill-dir>/dynamo_cargo.py --refresh-base     # incremental main build + save base + refresh registry
+DYNAMO_BASE_CLEAN=1 DYNAMO_SRC=<main> <skill-dir>/dynamo_cargo.py --refresh-base  # clean wipe + rebuild base
+DYNAMO_SRC=<worktree on main> <skill-dir>/dynamo_cargo.py --save-base        # snapshot an already-built slot
+DYNAMO_SRC=<worktree> <skill-dir>/dynamo_cargo.py --reset                    # delete this slot's tree and target dirs
+<skill-dir>/dynamo_cargo.py --stats 7                                        # summarize last 7 days of JSONL telemetry
 ```
 
-- Refresh the base snapshot from a slot that has just built and tested current `main`. Do it after large upstream changes; a stale base still works, it only rebuilds more.
 - Redeploying restarts every slot's container. The next call in each slot restores the base snapshot.
 
 ## Gotchas
 
-- Never set `CARGO_INCREMENTAL` in the image environment: `sccache` refuses to run when the variable exists. The dev and test profiles already make workspace crates incremental.
+- Never set `CARGO_INCREMENTAL=0` globally in the image environment: warm `dynamo-llm` test rebuilds regress from ~38s to ~180s.
 - Env `RUSTFLAGS` replaces the repo's `.cargo/config.toml` flags. The image re-adds `target-cpu=x86-64-v3`, `force-frame-pointers` and `--cfg tokio_unstable`; keep them in sync with the repo.
-- The image has clippy, rustfmt, mold and protoc. It has no GPU, NIXL or CUDA toolkit, and no `cargo machete` (run machete on the host; it only reads sources).
-- Two worktrees with the same directory name share a slot. Set `DYNAMO_CARGO_SLOT` to keep them apart.
+- The image has `clippy`, `rustfmt`, `cargo-nextest`, `mold`, and `protoc`. It has no GPU, NIXL or CUDA toolkit, and no `cargo machete` (run `fmt`/`metadata`/`tree`/`machete` locally on the host).
+- Two worktrees with the same directory name share a slot. Set `DYNAMO_CARGO_SLOT` to keep them apart, or `DYNAMO_CARGO_SLOT=scratch` for quick one-off runs.
 - Take a baseline and its comparison run in the same slot when you compare timings; test results do not depend on the slot.
