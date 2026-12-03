@@ -43,6 +43,8 @@ let
       )
 
       # The bb version a box's service runs, read from the package next to its entry point.
+      # Single quotes on purpose: it expands on whichever box runs it.
+      # shellcheck disable=SC2016
       version_cmd='e=$(systemctl --user show -p ExecStart --value bb-app | grep -o "/[^ ]*/dist/bb-app\.js" | head -1); grep -o "\"version\": *\"[^\"]*\"" "''${e%/dist/bb-app.js}/package.json" | grep -o "[0-9][^\"]*"'
 
       here() { bash -c "$1"; }
