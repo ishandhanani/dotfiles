@@ -5,8 +5,13 @@ let
   onePasswordAgent = "${config.home.homeDirectory}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";
 in
 {
-  # Brev must write to the included local file, not the Nix-managed config.
-  home.sessionVariables.BREV_SSH_CONFIG_FILE = "${config.home.homeDirectory}/.ssh/config.brev";
+  home.sessionVariables = lib.mkMerge [
+    # Brev must write to the included local file, not the Nix-managed config.
+    { BREV_SSH_CONFIG_FILE = "${config.home.homeDirectory}/.ssh/config.brev"; }
+    # macOS: ssh-add, git signing and anything else that reads SSH_AUTH_SOCK talk to 1Password too.
+    # Linux runs its own agent (below), so there the variable must stay undefined, not empty.
+    (lib.mkIf pkgs.stdenv.isDarwin { SSH_AUTH_SOCK = onePasswordAgent; })
+  ];
 
   # Private keys live only in 1Password (ssh vault). Only public keys are kept on disk;
   # config files reference these and the agent supplies the private halves: the 1Password
@@ -55,9 +60,6 @@ in
   home.activation.sshSocketDir = ''
     mkdir -p ~/.ssh/sockets
   '';
-
-  # macOS: ssh-add, git signing and anything else that reads SSH_AUTH_SOCK talk to 1Password too.
-  home.sessionVariables.SSH_AUTH_SOCK = lib.mkIf pkgs.stdenv.isDarwin onePasswordAgent;
 
   # Which keys the 1Password agent offers, in this order.
   xdg.configFile."1Password/ssh/agent.toml" = lib.mkIf pkgs.stdenv.isDarwin {
