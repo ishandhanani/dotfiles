@@ -39,7 +39,6 @@ in
     ./modules/go.nix
     ./modules/bash.nix
     ./modules/ssh.nix
-    ./modules/bb-handoff.nix
     ./modules/neovim.nix
     ./modules/macos-app-config.nix
   ];

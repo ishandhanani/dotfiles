@@ -99,25 +99,17 @@ op read --out-file ~/.ssh/config.compute --force "op://work/config.compute/notes
 
 Run `op signout` when you are done. `~/.ssh/config.brev` belongs to Brev, so leave it alone. Never print or log key material.
 
-## Moving bb threads between boxes
+## bb on more than one box
 
-`bb-handoff` (Linux) moves your bb threads between two boxes, one of which runs bb at a time, for example a workstation by day and a cloud box you reach from your phone at night. It moves bb's state only: `~/.bb` without worktrees, logs or runtime files. Code does not move, so commit and push your branches first.
-
-```bash
-bb-handoff push devbox    # leaving: bb stops here and starts on devbox with your threads
-bb-handoff pull devbox    # back: bb stops on devbox and starts here
-bb-handoff status devbox  # where bb runs, and which version
-```
-
-It refuses to run if bb is running on both boxes or if their bb versions differ. Run it from the box that can reach the other over ssh; either command works from that one box.
-
-Saved paths must mean the same thing on both boxes, so both keep this state under `/home/ubuntu`, a cloud box's home. On a box whose user is not `ubuntu`, bind-mount your home there once and run `bb-handoff setup`:
+[bbd](https://github.com/ishandhanani/bb-plugins/tree/main/bbd) keeps bb's state in an R2 bucket so another box can take over; its README lists what must exist first (the bucket, its token in 1Password). bb and the agents store absolute paths, so every box keeps that state under the same home, `/home/ubuntu`, a cloud box's default. On a box whose user is not `ubuntu`, bind-mount your home there once and point bb at it:
 
 ```bash
 sudo mkdir -p /home/ubuntu
 echo "$HOME /home/ubuntu none bind 0 0" | sudo tee -a /etc/fstab
 sudo mount /home/ubuntu
-bb-handoff setup && systemctl --user restart bb-app
+mkdir -p ~/.config/systemd/user/bb-app.service.d
+printf '[Service]\nEnvironment=HOME=/home/ubuntu\nWorkingDirectory=/home/ubuntu\n' > ~/.config/systemd/user/bb-app.service.d/home.conf
+systemctl --user daemon-reload && systemctl --user restart bb-app
 ```
 
 ## First-run conflicts and migration
