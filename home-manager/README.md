@@ -101,7 +101,7 @@ Run `op signout` when you are done. `~/.ssh/config.brev` belongs to Brev, so lea
 
 ## Moving bb threads between boxes
 
-`bb-handoff` (Linux) moves your bb threads between two boxes, one of which runs bb at a time, for example a workstation by day and a cloud box you reach from your phone at night. It moves conversations only: bb's state (`~/.bb` without worktrees, logs or runtime files) and the Claude and Codex sessions behind each thread. Code does not move, so commit and push your branches first.
+`bb-handoff` (Linux) moves your bb threads between two boxes, one of which runs bb at a time, for example a workstation by day and a cloud box you reach from your phone at night. It moves bb's state only: `~/.bb` without worktrees, logs or runtime files. Code does not move, so commit and push your branches first.
 
 ```bash
 bb-handoff push devbox    # leaving: bb stops here and starts on devbox with your threads

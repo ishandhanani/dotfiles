@@ -1,8 +1,8 @@
 { pkgs, lib, ... }:
 
 # bb-handoff moves your bb threads between two Linux boxes, one of which runs bb at a time
-# (workbox by day, devbox from the phone at night). It moves conversations only: bb's state
-# plus the Claude and Codex sessions behind each thread. Code does not move; push it first.
+# (workbox by day, devbox from the phone at night). It moves bb's state only, not code, so
+# push your branches first.
 #
 # Both boxes keep that state under /home/ubuntu, devbox's home. On a box whose user is not
 # ubuntu, `bb-handoff setup` points bb there; /home/ubuntu must be a bind mount of your home
@@ -32,15 +32,6 @@ let
         --exclude=/bb-app-runtime.json --exclude=/bb-app-update-shim.json
         --exclude=/desktop-browser-broker.json
       )
-      claude_rules=(
-        --include='/projects/***' --include='/file-history/***' --include='/plans/***'
-        --include='/todos/***' --include=/history.jsonl --exclude='*'
-      )
-      codex_rules=(
-        --include='/sessions/***' --include='/archived_sessions/***'
-        --include=/session_index.jsonl --include=/history.jsonl
-        --include='/state_*.sqlite*' --include='/thread_history_*.sqlite*' --exclude='*'
-      )
 
       # The bb version a box's service runs, read from the package next to its entry point.
       # Single quotes on purpose: it expands on whichever box runs it.
@@ -65,10 +56,8 @@ let
 
       # copy <from> <to>: each is "" for this box or "host:" for the other.
       copy() {
-        there 'mkdir -p ~/.bb ~/.claude ~/.codex'
+        there 'mkdir -p ~/.bb'
         rsync -a --delete "''${bb_rules[@]}" "''${1:-$HOME/}.bb/" "''${2:-$HOME/}.bb/"
-        rsync -a --delete "''${claude_rules[@]}" "''${1:-$HOME/}.claude/" "''${2:-$HOME/}.claude/"
-        rsync -a --delete "''${codex_rules[@]}" "''${1:-$HOME/}.codex/" "''${2:-$HOME/}.codex/"
       }
 
       stopped_note() {
