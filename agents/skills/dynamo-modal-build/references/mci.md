@@ -13,9 +13,9 @@ Run non-compiling checks (`cargo fmt --all -- --check`, `cargo metadata`, `cargo
 | `mci check --all-targets` | Workspace-wide `cargo check --all-targets` | 3–12 s |
 | `mci lint` | `cargo clippy --locked --no-deps -p <changed...> -- -D warnings` | 2.6–9.1 s (0.1 s cached) |
 | `mci lint --rdeps` | Clippy widened to reverse-dependency crates | 8–25 s |
-| `mci test` | `cargo nextest run --locked --no-fail-fast -p <changed...>` | crate-dependent |
-| `mci test --lib` | Unit tests only of changed crates | 5–15 s compile+link |
-| `mci test --lib -E '<expr>'` | Filtered unit tests (e.g. `mci test -p dynamo-kv-router --lib -E 'test(overlap)'`) | 2.8–10 s |
+| `mci test` | Unit tests (`--lib`) of `src/`-changed crates + any edited integration tests (`--test <name>`) | 2–15 s |
+| `mci test --all-targets` | All unit + integration test binaries of changed crates | crate-dependent |
+| `mci test --lib -E '<expr>'` | Filtered unit tests (`cargo test` fast path for simple single-crate filters, ~1.1 s no-op) | 1.1–10 s |
 | `mci test -p <crate> --test <name>` | Named integration test(s) (repeatable `--test a --test b`) | 5–15 s |
 | `mci gate` | Full workspace `clippy --all-targets -- -D warnings` + `lib/bindings/python` clippy | 8.3 s cold no-op |
 | `mci gate --test` | Full `gate` clippy + full workspace `cargo nextest run` | full suite |
