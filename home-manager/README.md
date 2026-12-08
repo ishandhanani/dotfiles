@@ -99,6 +99,19 @@ op read --out-file ~/.ssh/config.compute --force "op://work/config.compute/notes
 
 Run `op signout` when you are done. `~/.ssh/config.brev` belongs to Brev, so leave it alone. Never print or log key material.
 
+## bb on more than one box
+
+[bbd](https://github.com/ishandhanani/toolbox/tree/main/bbd) keeps bb's state in an R2 bucket so another box can take over; its README lists what must exist first (the bucket, its token in 1Password). bb and the agents store absolute paths, so every box keeps that state under the same home, `/home/ubuntu`, a cloud box's default. On a box whose user is not `ubuntu`, bind-mount your home there once and point bb at it:
+
+```bash
+sudo mkdir -p /home/ubuntu
+echo "$HOME /home/ubuntu none bind 0 0" | sudo tee -a /etc/fstab
+sudo mount /home/ubuntu
+mkdir -p ~/.config/systemd/user/bb-app.service.d
+printf '[Service]\nEnvironment=HOME=/home/ubuntu\nWorkingDirectory=/home/ubuntu\n' > ~/.config/systemd/user/bb-app.service.d/home.conf
+systemctl --user daemon-reload && systemctl --user restart bb-app
+```
+
 ## First-run conflicts and migration
 
 Home Manager backs up conflicting regular files with `.backup`. If a backup already exists, preserve or move it before retrying. Home Manager intentionally does not replace unrelated symlinks: if the Nix installer left `~/.profile` pointing to `~/.zprofile`, move that symlink aside before running `make apply` again. Existing Home Manager-owned links are handled automatically.
