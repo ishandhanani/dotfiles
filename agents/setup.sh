@@ -5,6 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE_DIR="$SCRIPT_DIR"
 CLAUDE_SRC="$SOURCE_DIR/CLAUDE.md"
 CLAUDE_SETTINGS_SRC="$SOURCE_DIR/claude-settings.json"
+CODEX_CONFIG_SRC="$SOURCE_DIR/codex-config.toml"
 CLAUDE_STATUSLINE_SRC="$SOURCE_DIR/statusline-command.sh"
 SKILLS_SRC="$SOURCE_DIR/skills"
 LOCAL_SKILLS_SRC="$HOME/.local_skills"
@@ -181,6 +182,45 @@ CODEX_DIR="${CODEX_HOME:-$HOME/.codex}"
 backup_if_needed "$CODEX_DIR/AGENTS.md" "$HOME/.codex-backup-${TIMESTAMP}"
 ln -sfn "$CODEX_DIR/CLAUDE.md" "$CODEX_DIR/AGENTS.md"
 echo "Linked $CODEX_DIR/AGENTS.md -> $CODEX_DIR/CLAUDE.md"
+
+# Codex rewrites config.toml itself (project trust, TUI state), so merge the
+# managed top-level keys in place instead of symlinking the file.
+merge_codex_config() {
+    local target="$1/config.toml"
+    mkdir -p "$1"
+    touch "$target"
+    python3 - "$CODEX_CONFIG_SRC" "$target" <<'PY'
+import re, sys
+src, dst = sys.argv[1], sys.argv[2]
+key_re = re.compile(r"^\s*([A-Za-z0-9_-]+)\s*=")
+table_re = re.compile(r"^\s*\[")
+managed = {}
+for line in open(src):
+    m = key_re.match(line)
+    if m:
+        managed[m.group(1)] = line.rstrip("\n")
+lines = open(dst).read().splitlines()
+# Top-level keys live before the first [table] header.
+end = next((i for i, l in enumerate(lines) if table_re.match(l)), len(lines))
+seen = set()
+for i in range(end):
+    m = key_re.match(lines[i])
+    if m and m.group(1) in managed:
+        lines[i] = managed[m.group(1)]
+        seen.add(m.group(1))
+lines = [v for k, v in managed.items() if k not in seen] + lines
+out = "\n".join(lines) + "\n"
+try:
+    import tomllib
+    tomllib.loads(out)
+except ImportError:
+    pass
+open(dst, "w").write(out)
+PY
+    echo "Merged $CODEX_CONFIG_SRC into $target"
+}
+
+merge_codex_config "$CODEX_DIR"
 
 # Cursor personal skills: ~/.cursor/skills (never ~/.cursor/skills-cursor).
 install_skills_home "cursor" "$HOME/.cursor/skills"

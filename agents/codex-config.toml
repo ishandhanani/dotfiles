@@ -1,0 +1,7 @@
+# Top-level keys merged into ${CODEX_HOME:-~/.codex}/config.toml by setup.sh.
+# Only top-level `key = value` lines are supported; other keys in the target
+# (projects, otel, plugins, ...) are left untouched.
+
+# Same as --dangerously-bypass-approvals-and-sandbox, always.
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
