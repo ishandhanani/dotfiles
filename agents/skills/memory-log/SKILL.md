@@ -26,7 +26,8 @@ Record meaningful session output to `~/memory/<project>/` so future sessions hav
 
 Determine the active project:
 
-1. Match the cwd or git remote against project frontmatter: `grep -l "<repo path or remote>" ~/memory/*/INDEX.md`
+1. Match the cwd or git remote against project frontmatter: `grep -l "<repo path or remote>" ~/memory/*/INDEX.md ~/memory/archive/*/INDEX.md`
+   If the match is under `~/memory/archive/`, the nightly dream archived it (projects idle 60 days with no recently active PR are closed out). Revive it before logging: `git -C ~/memory mv archive/<project> <project>`, restore `status:` from `previous-status`, delete its row from `archive/INDEX.md`, turn its `../../` links to other projects back into `../` (`python3 ~/memory/scripts/lint_memory.py` flags any you miss), and commit as `<project>: revive from archive`.
 2. If no match, check if the user's prompt or recent work maps to a known project
 3. If still no match, ask the user
 
@@ -113,5 +114,6 @@ If logging to a project that doesn't exist yet in `~/memory/`:
    summary: "<one line: what the project is, not its status>"
    ---
    ```
+   Add `evergreen: true` for personal infrastructure or long-lived collections that sit idle by nature (dotfiles, an umbrella of reviews); every other project is archived after 60 idle days.
 2. Add a one-paragraph description and a `## Current state` section with dated, linked bullets as in Step 4
 3. Commit as above (the root table picks the project up on the next dream)
