@@ -38,7 +38,6 @@
       dc = "docker compose";
       k = "kubectl";
       m = "make";
-      c = "cursor .";
 
       # Tool aliases
       cat = "bat --style=plain --paging=never";
