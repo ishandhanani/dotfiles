@@ -12,6 +12,9 @@ let
 in {
   config = lib.mkIf pkgs.stdenv.isDarwin {
     xdg.configFile."zellij/config.kdl".source = ../../zellij/config.kdl;
+    # Rex ships its CLI inside the app bundle; link it the way the rex-app cask does.
+    home.file.".local/bin/rex".source = config.lib.file.mkOutOfStoreSymlink
+      "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex";
 
     # Write individual keys so unrelated app preferences survive an apply.
     home.activation.rectangleDefaults = lib.hm.dag.entryAfter [ "writeBoundary" ]
