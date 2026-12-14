@@ -85,9 +85,19 @@ link_skills_into() {
     local label="$1"
     local target_skills_dir="$2"
     local backup_dir="$3"
-    local skill_dir skill_name
+    local skill_dir skill_name link target
 
     mkdir -p "$target_skills_dir"
+    # Retire only dangling links created from this checkout, including old home aliases.
+    for link in "$target_skills_dir"/*; do
+        [[ -L "$link" && ! -e "$link" ]] || continue
+        target="$(readlink "$link")"
+        if [[ "$target" == /* && "${target##*/}" == "${link##*/}" && "${target%/*}" -ef "$SKILLS_SRC" ]]; then
+            unlink "$link"
+            echo "Removed stale skill link $link"
+        fi
+    done
+
     while IFS= read -r skill_dir; do
         skill_name="$(basename "$skill_dir")"
         create_link "$skill_dir" "$target_skills_dir/$skill_name" "$backup_dir"

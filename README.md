@@ -18,4 +18,4 @@ See [setup and maintenance](home-manager/README.md) for ownership, first-run con
 
 ## Agents
 
-Shared agent instructions and skills live in `agents/`. Link them with `./agents/setup.sh`.
+Shared agent instructions and skills live in `agents/`. Run `./agents/setup.sh` to link `agents/skills/` and remove stale links to retired skills from this checkout. Keep manual procedures such as [installing a patched CLI](agents/runbooks/codex-install-from-patch.md) in `agents/runbooks/` to leave them out of the skill catalog.

@@ -1,16 +1,8 @@
----
-name: codex-install-from-patch
-description: Install a patched Codex CLI from a GitHub release or source. Run only when explicitly invoked.
-user-invocable: true
----
-
 # Codex Install From Patch
 
 Install a Codex fork (e.g. `ishandhanani/codex` `enforce-us` releases) on macOS Apple Silicon or Linux, replacing the current `codex` CLI. This skill never touches the Codex desktop app.
 
-## Invocation policy (hard rule)
-
-Run this ONLY when the user explicitly invokes `/codex-install-from-patch`. Do not trigger it from any other prompt, do not let another agent/skill select it, and do not run it as a side effect. If you are reasoning about which skill fits a task, this one is never the answer unless the user named it.
+Use this runbook only when the user explicitly requests a patched CLI installation.
 
 ## Inputs
 
