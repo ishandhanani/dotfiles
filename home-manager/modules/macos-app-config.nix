@@ -20,5 +20,11 @@ in {
     # Write individual keys so unrelated app preferences survive an apply.
     home.activation.rectangleDefaults = lib.hm.dag.entryAfter [ "writeBoundary" ]
       (lib.concatStringsSep "\n" (lib.mapAttrsToList writePreference preferences));
+
+    # Rex stores custom themes as a JSON blob (data) in its preferences.
+    home.activation.rexTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run /usr/bin/defaults write com.superlogical.rex Workspace.customThemes -data "$(/usr/bin/xxd -p ${../../rex/custom-themes.json} | tr -d '\n')"
+      run /usr/bin/defaults write com.superlogical.rex Workspace.darkThemeID -string ${(builtins.head (builtins.fromJSON (builtins.readFile ../../rex/custom-themes.json))).id}
+    '';
   };
 }
