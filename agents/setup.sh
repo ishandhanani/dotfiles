@@ -73,8 +73,9 @@ create_link() {
 }
 
 each_skill_dir() {
-    local skill_dir
+    local label="$1" skill_dir
     for skill_dir in "$SKILLS_SRC"/* "$LOCAL_SKILLS_SRC"/*; do
+        [[ "$label" == claude || "${skill_dir##*/}" != claude-full-permission ]] || continue
         if [[ -d "$skill_dir" ]]; then
             printf '%s\n' "$skill_dir"
         fi
@@ -101,7 +102,7 @@ link_skills_into() {
     while IFS= read -r skill_dir; do
         skill_name="$(basename "$skill_dir")"
         create_link "$skill_dir" "$target_skills_dir/$skill_name" "$backup_dir"
-    done < <(each_skill_dir)
+    done < <(each_skill_dir "$label")
 }
 
 install_agent() {
@@ -123,7 +124,7 @@ install_agent() {
     echo "  $primary_instruction"
     while IFS= read -r skill_dir; do
         echo "  skills/$(basename "$skill_dir")"
-    done < <(each_skill_dir)
+    done < <(each_skill_dir "$label")
 
     if [[ -d "$backup_dir" ]]; then
         echo ""
@@ -146,7 +147,7 @@ install_skills_home() {
     echo "Installed in $target_skills_dir:"
     while IFS= read -r skill_dir; do
         echo "  $(basename "$skill_dir")"
-    done < <(each_skill_dir)
+    done < <(each_skill_dir "$label")
 
     if [[ -d "$backup_dir" ]]; then
         echo ""
@@ -157,8 +158,6 @@ install_skills_home() {
 install_claude_runtime_files() {
     local target_dir="$1"
     local backup_dir="$HOME/.$(basename "$target_dir")-backup-${TIMESTAMP}"
-
-    create_link "$SOURCE_DIR/claude-skills/claude-full-permission" "$target_dir/skills/claude-full-permission" "$backup_dir"
 
     local settings="$target_dir/settings.json"
     local merged
