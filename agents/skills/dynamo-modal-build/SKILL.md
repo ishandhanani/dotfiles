@@ -1,6 +1,7 @@
 ---
 name: dynamo-modal-build
-description: Build and test Dynamo on Modal instead of on the host, with one pre-built base shared by every agent and machine. Two pieces: `mci` for fast remote cargo (check, lint, test, gate, arbitrary cargo commands) and `dynamo_build.py` for ai_dynamo_runtime Python wheels. Use for rebuilding wheels, running Rust checks/lints/tests without a local target dir, and whenever several agents build Dynamo concurrently.
+description: >-
+  Build and test Dynamo on Modal instead of on the host, with one pre-built base shared by every agent and machine. Two pieces: `mci` for fast remote cargo (check, lint, test, gate, arbitrary cargo commands) and `dynamo_build.py` for ai_dynamo_runtime Python wheels. Use for rebuilding wheels, running Rust checks/lints/tests without a local target dir, and whenever several agents build Dynamo concurrently.
 ---
 
 # Dynamo builds on Modal
