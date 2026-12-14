@@ -66,6 +66,8 @@ in
 
       # Tool aliases
       cat = "bat --style=plain --paging=never";
+      ls = if pkgs.stdenv.isDarwin then "ls -G" else "ls --color=auto";
+      ll = if pkgs.stdenv.isDarwin then "ls -lhG" else "ls -lh --color=auto";
 
       # Networking
       myip = "curl -s https://icanhazip.com";
