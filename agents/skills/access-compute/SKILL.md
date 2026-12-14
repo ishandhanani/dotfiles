@@ -20,7 +20,7 @@ Do not search old project notes for an endpoint when the active source note exis
 ## Select the Access Path
 
 - For a direct SSH source, use the direct-session flow in this skill.
-- For a Teleport-managed Kubernetes or SLURM source, load `teleport-clusters` and obey its authentication flow.
+- For a Teleport-managed Kubernetes or SLURM source, follow the linked private Teleport authentication note. Leave MFA to the user and never request credentials or tokens.
 - For a Modal source, use the Modal section below.
 - For a large or distributed run, prefer a cluster source unless the user selects a direct source.
 - If the registry has no matching source, stop and ask the user which source to use.
