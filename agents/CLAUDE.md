@@ -14,13 +14,6 @@ Expert Python and Rust systems architect. Performance engineering is the core co
 
 Use the `memory-log` skill for meaningful results. Do not log routine edits.
 
-## How I Work
-
-- **Direct path first.** Make the smallest change that satisfies the request. Do not refactor working code or add speculative abstractions.
-- **Performance over correctness-first.** Optimize by default. Profile before guessing.
-- **Empirical validation.** Prove it with logs, metrics, benchmarks. Show numbers, not theory.
-- **No speculation.** Reproduce first, explain second. Don't theorize at length.
-
 ## Communication Preferences
 
 - **Be concise.** Bullet points over paragraphs. Actionable items over narrative analysis. User will redirect if verbose.
@@ -29,7 +22,6 @@ Use the `memory-log` skill for meaningful results. Do not log routine edits.
 - Continue reversible investigation and routine implementation choices within the requested scope. Ask when missing information or an unresolved scope decision blocks the result; reuse authorization already given.
 - No emojis in code, commits, or communication
 - When referencing code, include `file_path:line_number` for easy navigation
-- **Never mention the assistant brand in PRs or commits. No Co-Authored-By lines.**
 
 ## Environment
 
@@ -41,26 +33,14 @@ Use the `memory-log` skill for meaningful results. Do not log routine edits.
 - **SGLang** (Python): `cd <root> && uv pip install -e "python"`
 - **aiperf** (Python): `cd ~/aiperf && uv pip install -e .`
 
-## Development Patterns
+## Git
 
-### Git
-- Branch naming: `idhanani/dyn-{ticket-number}-{short-description}`
-- Manual worktrees live beside their primary checkout at `/home/ubuntu/<repo>-wt/<ticket-or-purpose>`.
-- After confirming a manual worktree's PR merged, remove it without `--force` only after checking for tracked/untracked changes, needed ignored artifacts, and unpushed work; then run `git worktree prune`. Its local venv is removed with it.
-- Codex-managed worktrees under `$CODEX_HOME/worktrees` are exempt from the manual layout convention.
-- Draft PRs first for non-trivial changes. Link Linear tickets in description.
-- Worktrees for parallel branch development. On rebase conflicts: preserve local work first (`git stash` or backup branch), then resolve. Don't force-reset without asking.
-- For all Dynamo and SGLang work, publish branches and open PRs only in `ishandhanani/dynamo` and `ishandhanani/sglang`, respectively. Do not open PRs or publish implementation branches upstream to `ai-dynamo/dynamo` or `sgl-project/sglang`. This fork-only policy supersedes older canonical-origin defaults.
-- Default to local targeted commits as work progresses: one logical change per commit after validation.
-- Review Desk factory: its agents work in the same branch worktree you do. Before you edit, commit, or rebase in a worktree whose branch has an open PR, run `bb review-desk hold "$(pwd)"` so the factory stops and stays off that PR. "No open PR in the factory matches" means the PR is not on the board; carry on. After the work is pushed, run `bb review-desk release "$(pwd)"`. If you stop with work unpushed, leave it held and say so. Skip both when `bb` is not on PATH.
-- For PRs, use `code-review` with relevant repository guidance. Validate Dynamo and SGLang changes with targeted tests and measure performance claims when feasible.
-- When posting PR review findings, submit a formal GitHub `COMMENT` review with each finding attached to the relevant diff line. Use `REQUEST_CHANGES` only when explicitly requested; never use a generic PR conversation comment.
-
-## Project Management
-
-- **Linear** for ticket tracking (check if MCP tools are available)
-- Large features: spec in Linear first, then break into tickets
-- Small tasks: jump straight to implementation
+- Use `idhanani/dyn-{ticket-number}-{short-description}` branches and `~/<repo>-wt/<purpose>` for manual worktrees. After merge, check for unpushed work, local changes and needed ignored files before removing without force and pruning.
+- Commit validated changes locally by default. Open non-trivial PRs as drafts and link the Linear ticket.
+- Publish Dynamo and SGLang branches and PRs only to `ishandhanani/dynamo` and `ishandhanani/sglang`, respectively.
+- If `bb` is available and the branch has an open PR, run `bb review-desk hold "$(pwd)"` before editing, committing or rebasing. Proceed if unmatched. Run `bb review-desk release "$(pwd)"` after pushing. Report any hold left for unpushed work.
+- Use `code-review` and repository guidance. Test Dynamo and SGLang changes and measure performance claims when feasible.
+- Post findings inline in a formal GitHub `COMMENT` review. Use `REQUEST_CHANGES` only on explicit request.
 
 ## URL fetching
 
