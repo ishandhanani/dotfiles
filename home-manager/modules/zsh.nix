@@ -60,7 +60,6 @@ in
       dc = "docker compose";
       k = "kubectl";
       m = "make";
-      c = "cursor .";
 
       # ai 
       ai = "y-cli chat";

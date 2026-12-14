@@ -18,7 +18,7 @@ make apply
 
 `make setup-macos` builds the local nix-darwin configuration as your user, then requests sudo to register and activate that built system. It applies keyboard and pointer settings, Caps Lock to Escape, Dock/Finder/appearance settings, Raycast and Spotlight hotkeys, and Chrome extension policy. It then installs missing GUI apps. Run it on a new Mac or after changing `darwin/system.nix`; it does not run Home Manager.
 
-`make apply` builds and activates standalone Home Manager without sudo. Home Manager owns shell/editor configuration, Nix packages, Cursor settings, Ghostty config, and Rectangle preferences and shortcuts. Brev is built from the configured branch in `clis.nix`. The `rust.nix`, `go.nix`, `uvx.nix`, and `agents.nix` modules install missing external tools during user activation, skipping existing installations. The custom agent CLI release remains Linux x86-64 only.
+`make apply` builds and activates standalone Home Manager without sudo. Home Manager owns shell/editor configuration, Nix packages, and Rectangle preferences and shortcuts. Brev is built from the configured branch in `clis.nix`. The `rust.nix`, `go.nix`, `uvx.nix`, and `agents.nix` modules install missing external tools during user activation, skipping existing installations. The custom agent CLI release remains Linux x86-64 only.
 
 Nix supplies build and installer dependencies, including Go for Brev and uv for Python tools. Vendor installations happen after Home Manager links the dotfiles; a tool installation failure exits nonzero and can leave an activation partially applied. Rerun `make apply` after resolving the failure.
 
@@ -49,7 +49,7 @@ On the first apply, Home Manager backs up an existing regular `~/.local/bin/brev
 
 ## GUI apps
 
-`scripts/mac-apps.tsv` lists Google Chrome, iTerm2, Raycast, Rectangle, Cursor, Tailscale, Ghostty, bb, 1Password, Slack, Linear, WeChat, Codex, and Granola. The installer uses public cask metadata to locate vendor downloads and verify published SHA-256 hashes. Apps with explicit `no_check` metadata report that verification is unavailable. Existing bundles in `/Applications` or `~/Applications` are left in place.
+`scripts/mac-apps.tsv` lists Google Chrome, iTerm2, Raycast, Rectangle, Tailscale, bb, 1Password, Slack, Linear, WeChat, Codex, Granola, and Rex. Home Manager links Rex's bundled `rex` CLI into `~/.local/bin`. The installer uses public cask metadata to locate vendor downloads and verify published SHA-256 hashes. Apps with explicit `no_check` metadata report that verification is unavailable. Existing bundles in `/Applications` or `~/Applications` are left in place.
 
 ```bash
 home-manager/scripts/install-mac-apps.sh --list       # Inventory; always succeeds if readable

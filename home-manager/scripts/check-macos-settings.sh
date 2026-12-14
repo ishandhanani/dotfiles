@@ -166,9 +166,6 @@ info "Chrome extensions"
 check_chrome_extension_policy
 
 info "App configs"
-check_file_contains "Ghostty config" "${HOME}/.config/ghostty/config" "working-directory = ${HOME}"
-check_file_contains "Ghostty dark background" "${HOME}/.config/ghostty/config" "background = #000000"
-check_file_contains "Ghostty dark foreground" "${HOME}/.config/ghostty/config" "foreground = #bbbbbb"
 check_rectangle_defaults
 
 info "Tracked GUI apps"

@@ -28,6 +28,16 @@ case "${1:-}" in
       exit 1
     fi
     system_path="$(nix build --impure --no-write-lock-file --no-link --print-out-paths '.#darwinConfigurations.macos.system')"
+    # First activation: nix-darwin refuses to replace shell rc files it does not recognize,
+    # such as stock macOS files edited by the Nix installer. Its own set-environment puts Nix
+    # on PATH, so move them aside the way its error message asks.
+    for name in bashrc zshrc zshenv zprofile; do
+      file="/etc/$name"
+      if [[ -f "$file" && ! -L "$file" && -e "$system_path/etc/$name" && ! -e "$file.before-nix-darwin" ]]; then
+        printf 'Moving %s to %s.before-nix-darwin\n' "$file" "$file"
+        sudo mv "$file" "$file.before-nix-darwin"
+      fi
+    done
     # Build as the login user, then register and activate that exact system as root.
     sudo "$(command -v nix-env)" --profile /nix/var/nix/profiles/system --set "$system_path"
     sudo "$system_path/sw/bin/darwin-rebuild" activate
