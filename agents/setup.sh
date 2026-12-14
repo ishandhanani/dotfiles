@@ -158,6 +158,8 @@ install_claude_runtime_files() {
     local target_dir="$1"
     local backup_dir="$HOME/.$(basename "$target_dir")-backup-${TIMESTAMP}"
 
+    create_link "$SOURCE_DIR/claude-skills/claude-full-permission" "$target_dir/skills/claude-full-permission" "$backup_dir"
+
     local settings="$target_dir/settings.json"
     local merged
 

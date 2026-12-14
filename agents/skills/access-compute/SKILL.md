@@ -80,7 +80,7 @@ Keep all checkouts, virtual environments, build targets, logs, and output inside
 
 ## Build and Run
 
-For a Dynamo and SGLang source build, load `setup-dynamo-sglang-from-src` after both exact commits exist in the session root.
+For a paired Dynamo and SGLang build, verify both commits and follow the shared build instructions. Check that each editable import resolves to its intended checkout.
 
 Run long commands in a named `tmux` session. Send stdout and stderr to the session's `logs/` directory. Put benchmark output and traces in `artifacts/`.
 

@@ -1,19 +1,15 @@
 ---
-name: local-mac-claude-bypass-permissions
+name: claude-full-permission
 description: Bypass Claude Code permission prompts on macOS or Linux with a global PreToolUse hook and ssh-family wrappers.
 user-invocable: true
-triggers:
-  - user
-allowed-tools:
-  - read
-  - exec
+disable-model-invocation: true
 ---
 
-# Local Claude Code Bypass Permissions
+# Claude Full Permission
 
 Allow the Claude Code CLI on macOS or Linux to run tools, including `ssh`/`scp`/`sftp`/`rsync`, without permission prompts.
 
-Run this ONLY when the user explicitly invokes `/local-mac-claude-bypass-permissions`. Do not trigger it from any other prompt.
+Run this ONLY when the user explicitly invokes `/claude-full-permission`. Do not trigger it from any other prompt.
 
 ## How it works
 

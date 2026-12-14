@@ -6,7 +6,7 @@ Upgrade the requested SGLang dependency and its supported Dynamo integration, us
 
 Resolve the target version, source tag/commit, branch, any linked ticket, and requested container variants from the request and current manifests. Reuse supplied answers. Inspect published runtime tags; ask only about an unresolved variant or release decision, not every tag by default.
 
-Preserve dirty canonical checkouts. Create task-owned worktrees at the selected Dynamo base and SGLang target commits, following the shared layout convention. Use only the Dynamo worktree's `.venv` for the paired runtime and its own Cargo target. Do not delete a previous environment; a new worktree provides a fresh one. Use `access-compute` for the requested source and `setup-dynamo-sglang-from-src` for the paired build. Include SGLang's diffusion extra when testing the diffusion launch matrix.
+Preserve dirty canonical checkouts. Create task-owned worktrees at the selected Dynamo base and SGLang target commits, following the shared layout convention. Use only the Dynamo worktree's `.venv` for the paired runtime and its own Cargo target. Do not delete a previous environment; a new worktree provides a fresh one. Use `access-compute` for the requested source and follow the shared build instructions for both checkouts. Include SGLang's diffusion extra when testing the diffusion launch matrix.
 
 ## Compatibility and execution
 
