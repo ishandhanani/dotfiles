@@ -195,7 +195,7 @@ ln -sfn "$CODEX_DIR/CLAUDE.md" "$CODEX_DIR/AGENTS.md"
 echo "Linked $CODEX_DIR/AGENTS.md -> $CODEX_DIR/CLAUDE.md"
 
 # Codex rewrites config.toml itself (project trust, TUI state), so merge the
-# managed top-level keys in place instead of symlinking the file.
+# managed settings in place instead of symlinking the file.
 merge_codex_config() {
     local target="$1/config.toml"
     mkdir -p "$1"
@@ -203,23 +203,42 @@ merge_codex_config() {
     python3 - "$CODEX_CONFIG_SRC" "$target" <<'PY'
 import re, sys
 src, dst = sys.argv[1], sys.argv[2]
-key_re = re.compile(r"^\s*([A-Za-z0-9_-]+)\s*=")
-table_re = re.compile(r"^\s*\[")
+key_re = re.compile(r"^\s*([A-Za-z0-9_.-]+)\s*=")
+table_re = re.compile(r"^\s*\[([^]]+)\]")
+
+def settings(path):
+    table = ""
+    for line in open(path):
+        header = table_re.match(line)
+        if header:
+            table = header.group(1).strip()
+        key = key_re.match(line)
+        yield table, key.group(1) if key else None, line.rstrip("\n")
+
 managed = {}
-for line in open(src):
-    m = key_re.match(line)
-    if m:
-        managed[m.group(1)] = line.rstrip("\n")
-lines = open(dst).read().splitlines()
-# Top-level keys live before the first [table] header.
-end = next((i for i, l in enumerate(lines) if table_re.match(l)), len(lines))
-seen = set()
-for i in range(end):
-    m = key_re.match(lines[i])
-    if m and m.group(1) in managed:
-        lines[i] = managed[m.group(1)]
-        seen.add(m.group(1))
-lines = [v for k, v in managed.items() if k not in seen] + lines
+for table, key, line in settings(src):
+    if key:
+        managed.setdefault(table, {})[key] = line
+
+lines = []
+positions = {}
+for table, key, line in settings(dst):
+    if (table, key) in {("features", "multi_agent"), ("", "features.multi_agent")}:
+        continue
+    if table == "" and key and "." in key:
+        table, key = key.rsplit(".", 1)
+    if key in managed.get(table, {}):
+        continue
+    lines.append(line)
+    if table in managed and table_re.match(line):
+        positions[table] = len(lines)
+
+for table, index in reversed(list(positions.items())):
+    lines[index:index] = managed.pop(table, {}).values()
+root = list(managed.pop("", {}).values())
+for table, entries in managed.items():
+    root.extend(f"{table}.{line}" for line in entries.values())
+lines[:0] = root
 out = "\n".join(lines) + "\n"
 try:
     import tomllib
