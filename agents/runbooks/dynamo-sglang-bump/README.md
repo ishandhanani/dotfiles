@@ -1,9 +1,3 @@
----
-name: dynamo-sglang-bump
-description: Upgrade Dynamo's SGLang version and resolve compatibility breakage.
-user-invocable: true
----
-
 # Dynamo SGLang Version Bump
 
 Upgrade the requested SGLang dependency and its supported Dynamo integration, using the target checkout's current compatibility policy and representative launch results.
@@ -27,4 +21,4 @@ Use task-owned process groups or scheduler jobs and record them before testing. 
 
 Finish when the dependency and available requested container references are updated, in-scope compatibility fixes and pruning are validated across the support window, applicable launch results are recorded, and repository-required checks pass. Run the repository's full pre-commit hooks after import/mock-list changes; repeat only after changes or unresolved failures warrant it.
 
-Keep unrelated cleanups separate. Bundle a feature gated on the new version only when requested. Record exact commits, environment, result matrix, each fix, compatibility additions/removals, and skipped/unavailable targets through `memory-log`. For an implementation request that includes publishing, push the canonical branch and open a draft PR with the validation summary and linked ticket. Report any genuine external blocker with the completed evidence and remaining action.
+Keep unrelated cleanups separate. Bundle a feature gated on the new version only when requested. Record exact commits, environment, result matrix, each fix, compatibility additions/removals, and skipped/unavailable targets through `memory-log`. For an implementation request that includes publishing, push the task branch to `ishandhanani/dynamo` and open a draft PR there with the validation summary and linked ticket. Report any genuine external blocker with the completed evidence and remaining action.
