@@ -1,6 +1,6 @@
 # Ideation: from a topic to a theme and a treatment
 
-Read [anomaly-style.md](anomaly-style.md) first. This file is the method for producing ideas in that style for a new topic. Do the steps in order; each one narrows the next.
+Read [anomaly-style.md](anomaly-style.md) and [influences.md](influences.md) first. This file is the method for producing ideas in that style for a new topic. Do the steps in order; each one narrows the next.
 
 ## 1. Write the mechanism sentence and the fact pool
 
@@ -85,6 +85,7 @@ If the source has no product descriptor, shorten the mechanism sentence for the 
 - The sufferer can be a person, the presenter, or a piece of data (a request, a row, a file).
 - If there is an authority figure on screen, give them one deflating detail that is never mentioned.
 - Dull names that do not come from a reference video.
+- Clod, the user's recurring demigod, can fill the authority role. Read [clod.md](clod.md) before using him, and include him in at most two of the three treatments unless the user asked for him.
 
 ## 8. Add texture, sparingly
 
@@ -98,6 +99,7 @@ The engine drives the events. Texture is what makes the world feel committed. Pi
 - **The held look.** Eye contact or silence held a beat longer than is comfortable.
 - **The possible mistake.** A detail that makes the viewer wonder whether it was an error: an object that changed between shots, a few frames of something unrelated.
 - **One medium break.** A single cut to a different visual medium, such as photographic footage in a drawn film. Save it for the ending, or for a flash insert that the ending explains. A second one cancels the first.
+- **The crew exists.** Once, a character acknowledges the production: asks whether the boom is in shot, or glances at someone off camera. Nobody answers.
 - **A plant.** Something in the first scene that looks like set dressing and turns out to be the answer. A running detail can also get slightly worse each time it appears.
 
 A texture device must not need explaining and must not compete with the engine. If the film would be clearer without it, cut it.

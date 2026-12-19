@@ -58,7 +58,8 @@ The videos were studied as frame sheets and transcripts in December 2026. If the
 ## Defaults for this user
 
 - Keep the dark premise and clean wording: no profanity unless asked.
-- No fourth-wall or crew jokes, and no wordless vocal noises from the voice model.
+- No wordless vocal noises from the voice model.
+- Nobody addresses the audience. A character may acknowledge the production crew once per film, as texture.
 
 ## Rubric
 

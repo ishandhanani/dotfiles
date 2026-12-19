@@ -11,7 +11,7 @@ Turn a topic into a 45 to 90 second video in the style of Anomaly's launch video
 
 Most of the value is in the idea. Spend the effort on the theme, the treatment and the script; production is a mechanical step after that.
 
-**Input:** a topic (a PR, design doc, deck, feature, or a plain description). Optional: beats or gags the user already wants, reference videos, length, a deadline.
+**Input:** a topic (a PR, design doc, deck, feature, or a plain description). Optional: beats or gags the user already wants, whether Clod should appear, reference videos, length, a deadline.
 
 **Output:** three scored treatments with a recommendation, a script package (beat table, cast sheet, sound cues, callbacks, alternative endings), and, unless the user only wants the writing, a finished film with captions and stems.
 
@@ -21,15 +21,15 @@ Most of the value is in the idea. Spend the effort on the theme, the treatment a
 - **Facts come from the source.** Every name, number and claim about the product, on screen or in a line, must exist in the source material. Check by reading it. Do not build or run the product to get numbers unless the user asks for a live demo.
 - **Only the wrong thing is invented.** Made-up content is allowed where it is the engine's wrong thing (the absurd input, a fictional person). It is never a claim about the product, and it is listed separately from the facts.
 - **The user's beats are fixed points.** Keep any outline, character or gag the user supplies and build around it. Suggest changes; do not make them silently.
-- **Play it straight.** The characters live in this world. Nobody acknowledges a joke, the audience or the production, and no joke is explained.
+- **Play it straight.** The characters live in this world. Nobody acknowledges a joke or the audience, and no joke is explained. A character may acknowledge the production crew once, as texture.
 - **Dark premise, clean words.** Follow the references into crime and ruin if the idea calls for it, without profanity unless the user asks.
-- **Original content, characters and art.** Reusing a reference video's engine, wrapper or shape is the method. Reusing its content, characters or look is copying.
+- **Original content, characters and art.** Reusing a reference video's engine, wrapper or shape is the method. Reusing its content, characters or look is copying. The user's own recurring character, Clod, is available for any film: see [references/clod.md](references/clod.md).
 - **ElevenLabs is the only paid service.** The key comes from `ELEVENLABS_API_KEY` or `ELEVEN_KEY_FILE`; ask if neither is set. Do not add other paid generation services unless the user asks.
 
 ## Workflow
 
 1. **Ground the topic.** Read the source, then write the mechanism sentence and the fact pool as described in step 1 of [references/ideation.md](references/ideation.md).
-2. **Load the style.** Read [references/anomaly-style.md](references/anomaly-style.md): four reference videos taken apart, the rules they share, and the rubric. If the user names newer or different reference videos, study them with the method at the end of that file and add what you find.
+2. **Load the style.** Read [references/anomaly-style.md](references/anomaly-style.md): four reference videos taken apart, the rules they share, and the rubric. If the user names newer or different reference videos, study them with the method at the end of that file and add what you find. Then read [references/influences.md](references/influences.md) for the two secondary influences, Eric André and Adult Swim, which shape editing and texture.
 3. **Ideate.** Follow the rest of `ideation.md`: engine, wrapper, turn, ladder, ending, cast, texture. Write three treatments that use different engines and wrappers, score each against the rubric, and recommend one.
 4. **Send the treatments** in one message. If the user asked to approve the idea first, stop here. Otherwise continue with the recommended one and say so.
 5. **Write the script package.** Read [references/script.md](references/script.md) for what it contains, the shapes, the budgets and how to write lines for text-to-speech.

@@ -55,6 +55,8 @@ After the table, give the spoken word count and a fact list: every item that app
 
 ## Timing and sound
 
+These come from the secondary influences in [influences.md](influences.md).
+
 - **Silence is a beat.** Leave at least half a second after the turn and a full second before the last line. Let a pause run slightly too long.
 - **Music sells the wrapper sincerely,** then cuts to dead silence. Do not fade it.
 - **Cut hard.** No transitions between scenes, and no wind-down before the card.
