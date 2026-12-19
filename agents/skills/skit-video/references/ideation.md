@@ -68,6 +68,13 @@ Shapes the references use:
 - One more true feature that is too much to bear (OpenMono).
 - A five-second swerve into a different genre before the card.
 
+Two more that work with any engine:
+
+- It retroactively explains something from the first scene that looked like set dressing or a mistake.
+- It reveals something small and stupid about the authority figure.
+
+End abruptly. No lesson learned, no sentimental resolution.
+
 A real downside from the fact pool often makes the most honest ending. Using one is allowed; tell the user you have done it before production.
 
 If the source has no product descriptor, shorten the mechanism sentence for the card and say the wording is yours.
@@ -79,7 +86,23 @@ If the source has no product descriptor, shorten the mechanism sentence for the 
 - If there is an authority figure on screen, give them one deflating detail that is never mentioned.
 - Dull names that do not come from a reference video.
 
-## 8. Write three treatments and recommend one
+## 8. Add texture, sparingly
+
+The engine drives the events. Texture is what makes the world feel committed. Pick two or three of these, never all, and let none of them be acknowledged:
+
+- **The problem as a physical object.** Show the pain as slapstick with a prop, such as two parts that plainly do not fit, and run through four verbs on it: force, lubricate, threaten, negotiate. It replaces a paragraph of narration.
+- **An elevated narrator.** A cultured, unhurried voice describing events that get steadily worse, never changing register.
+- **Paperwork for the impossible.** Give the absurd thing mundane logistics: a caption card with a job title and "available for private events", a parking problem, a form to sign.
+- **Disproportionate effort.** One lavish sequence spent on a moment that lasts under a second, or cinematic lighting on something trivial.
+- **Unnecessary specificity.** An exact time on a clock, a floor number, a brand of biscuit. Specific beats generic.
+- **The held look.** Eye contact or silence held a beat longer than is comfortable.
+- **The possible mistake.** A detail that makes the viewer wonder whether it was an error: an object that changed between shots, a few frames of something unrelated.
+- **One medium break.** A single cut to a different visual medium, such as photographic footage in a drawn film. Save it for the ending, or for a flash insert that the ending explains. A second one cancels the first.
+- **A plant.** Something in the first scene that looks like set dressing and turns out to be the answer. A running detail can also get slightly worse each time it appears.
+
+A texture device must not need explaining and must not compete with the engine. If the film would be clearer without it, cut it.
+
+## 9. Write three treatments and recommend one
 
 State the mechanism sentence once, then three treatments that differ in engine and wrapper. Keep each under 150 words:
 
@@ -92,6 +115,7 @@ Straight section:  what is shown sincerely, and for how long
 Turn:              the first wrong thing
 Ladder:            rung 1 / rung 2 / rung 3 / pull-back
 Ending:            consequence, the flat beat, the card
+Texture:           the two or three devices used, and any plant with its payoff
 Facts used:        the real names and numbers that appear
 Invented:          what is made up (it must be the wrong thing, never a claim about the product)
 ```
@@ -101,8 +125,10 @@ Score all three with the treatment rows of the rubric in `anomaly-style.md`, rec
 ## Common ways ideas go wrong
 
 - Characters who are trying to be funny, or who react to the absurdity.
+- Quips, memes, startup marketing language and generic jokes about artificial intelligence.
+- Every line written as a punchline. Most lines should be plain.
 - Random events that are not caused by the mechanism.
-- A second unrelated gag stacked on the engine. One wrong thing only.
+- A second unrelated gag stacked on the engine. One wrong thing drives the events; texture from step 8 only decorates them.
 - A premise that needs a paragraph of narration to set up.
 - Jokes about the industry, the team or artificial intelligence in general. An inside reference can be a background detail, never a rung.
 - An explanation paused for a sketch, then resumed. The explanation and the joke have to be the same footage.

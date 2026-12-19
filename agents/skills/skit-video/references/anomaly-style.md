@@ -68,7 +68,7 @@ Score every treatment and every cut as pass, partial or fail, and report the tab
 |---|---|
 | Demo is the joke | The feature is shown working correctly; only its content, target or register is wrong |
 | Swap test | The turn and the ending would stop working if a neighbouring product or feature were swapped in |
-| One wrong thing | Only the engine is wrong; there is no second, unrelated gag |
+| One wrong thing | Only the engine drives events; unacknowledged texture is fine, a second premise is not |
 | Exact real facts | Every name and number is in the source; derived and invented items are labelled |
 | Straight-faced open | A recognisable genre is held sincerely for 10 seconds or more, or the film is a plain demo under 45 seconds |
 | Plays it straight | No character acknowledges a joke or the audience |
@@ -82,6 +82,6 @@ Score every treatment and every cut as pass, partial or fail, and report the tab
 ## Studying more of their videos, or another studio's
 
 1. **Find the real videos.** Their site and YouTube channel hold almost none of them; they are posted on X. Launch-tracking directories list a company's launch posts with the original URL and a transcript.
-2. **Confirm identity.** Several companies share the name Anomaly. Show the user one link if there is any doubt.
+2. **Confirm identity.** Several companies share the name Anomaly, including an advertising agency with its own animated shorts. This style is the software company's. Show the user one link if there is any doubt.
 3. **Download and watch.** `https://api.fxtwitter.com/<user>/status/<id>` returns JSON with a direct MP4 URL. Run `scripts/framesheet.sh <video> 3` and read the sheets; transcribe with `scripts/eleven.mjs stt`.
 4. **Take it apart** in the same form as above: wrapper, straight section, the turn, engine, escalation, ending, why it works.

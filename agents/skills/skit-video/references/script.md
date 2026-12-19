@@ -1,6 +1,17 @@
 # Script and cue sheet
 
-Start from the chosen treatment. The script is a table of beats with times; the dialogue is the smallest part of it.
+Start from the chosen treatment. The dialogue is the smallest part of the script.
+
+## The script package
+
+Deliver these together:
+
+- **Beat table:** every shot with its time, shot size or camera move, picture and sound. Format below.
+- **Cast sheet:** one line per character for the look, including the deflating detail, and one line of voice direction written as a specific comparison ("a hotel receptionist reading out a ransom note"), not a list of adjectives.
+- **Sound cues:** where music enters and where it stops dead, each effect, and each deliberate silence.
+- **Callbacks:** every planted detail with the beat that pays it off.
+- **Alternative endings:** three to five, increasingly unhinged, each still a valid use of the mechanism. Recommend one.
+- **Fact list:** described under the beat table.
 
 ## Shapes
 
@@ -24,11 +35,11 @@ Pick the shape the engine implies. The skeleton times are for 75 to 90 seconds; 
 
 ## Beat table
 
-Write the script as rows. Every row has a picture; rows without dialogue are normal. Times are provisional until the lines are recorded and mixed.
+Write the beats as rows. Every row has a picture; rows without dialogue are normal. Times are provisional until the lines are recorded and mixed.
 
 ```
 #   time        picture                                   sound / line
-1   0.0-4.5     title frame, slow push in                 NARRATOR: ...
+1   0.0-4.5     wide, slow push in: title frame           NARRATOR: ...
 2   4.5-8.5     ...                                       [one soft tick]
 ```
 
@@ -38,8 +49,16 @@ After the table, give the spoken word count and a fact list: every item that app
 
 - One idea per line, eight words or fewer where possible. Single-word lines are the strongest.
 - Technical lines must be correct as written. Do not trade accuracy for rhythm.
-- Reactions are understated or absent.
+- Reactions are understated or absent. Never explain a joke, and do not make every line a punchline.
+- The technical explanation is the anchor. Write it so someone who works on the product would call it correct and clear, then leave it alone.
 - Name the product once, at the end, or let the card do it.
+
+## Timing and sound
+
+- **Silence is a beat.** Leave at least half a second after the turn and a full second before the last line. Let a pause run slightly too long.
+- **Music sells the wrapper sincerely,** then cuts to dead silence. Do not fade it.
+- **Cut hard.** No transitions between scenes, and no wind-down before the card.
+- **Sound effects are specific and a little too loud.** One exact, isolated sound is funnier than a bed of noise.
 
 ## Writing lines for text-to-speech
 
