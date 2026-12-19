@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}
