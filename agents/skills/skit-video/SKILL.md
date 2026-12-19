@@ -18,18 +18,19 @@ Most of the value is in the idea. Spend the effort on the theme, the treatment a
 ## Rules
 
 - **The demo is the joke.** The product works exactly as it really does. Only its content, its target, its scale or the feeling about it is wrong. If the jokes would survive swapping in a different product, start again.
-- **Facts come from the source.** Every name, number and claim on screen or in a line must exist in the source material. Check by reading it. Do not build or run the product to get numbers unless the user asks for a live demo.
+- **Facts come from the source.** Every name, number and claim about the product, on screen or in a line, must exist in the source material. Check by reading it. Do not build or run the product to get numbers unless the user asks for a live demo.
+- **Only the wrong thing is invented.** Made-up content is allowed where it is the engine's wrong thing (the absurd input, a fictional person). It is never a claim about the product, and it is listed separately from the facts.
 - **The user's beats are fixed points.** Keep any outline, character or gag the user supplies and build around it. Suggest changes; do not make them silently.
 - **Play it straight.** No character acknowledges a joke or the audience. No fourth-wall lines.
 - **Dark premise, clean words.** Follow the references into crime and ruin if the idea calls for it, without profanity unless the user asks.
-- **Original characters and art.** Borrow the method, never a specific video's premise, characters or look.
+- **Original content, characters and art.** Reusing a reference video's engine, wrapper or shape is the method. Reusing its content, characters or look is copying.
 - **ElevenLabs is the only paid service.** The key comes from `ELEVENLABS_API_KEY` or `ELEVEN_KEY_FILE`; ask if neither is set. Do not add other paid generation services unless the user asks.
 
 ## Workflow
 
-1. **Ground the topic.** Read the source. Write the mechanism sentence and the list of true, specific facts worth showing.
+1. **Ground the topic.** Read the source, then write the mechanism sentence and the fact pool as described in step 1 of [references/ideation.md](references/ideation.md).
 2. **Load the style.** Read [references/anomaly-style.md](references/anomaly-style.md): four reference videos taken apart, the rules they share, and the rubric. If the user names newer or different reference videos, study them with the method at the end of that file and add what you find.
-3. **Ideate.** Follow [references/ideation.md](references/ideation.md): engine, wrapper, turn, ladder, ending, cast. Write three treatments that use different engines and wrappers, score each against the rubric, and recommend one.
+3. **Ideate.** Follow the rest of `ideation.md`: engine, wrapper, turn, ladder, ending, cast. Write three treatments that use different engines and wrappers, score each against the rubric, and recommend one.
 4. **Send the treatments** in one message. If the user asked to approve the idea first, stop here. Otherwise continue with the recommended one and say so.
 5. **Write the script** as a timed beat table. Read [references/script.md](references/script.md) for shapes, budgets and how to write lines for text-to-speech.
 6. **Produce it.** Read [references/production.md](references/production.md). Sound is finished before picture, because picture timing is read from the recorded lines. State an ETA, deliver a complete rough cut early, and say which parts are rough.
@@ -50,5 +51,5 @@ Run from the film directory. Each script's header documents its input files.
 ## Done when
 
 - Three treatments were scored and one was chosen, by the user or by recommendation.
-- The script is at or under the word budget and every fact in it was checked against the source.
+- The script is at or under the word budget, and its fact list marks every item as verified, derived or invented.
 - If a film was requested: a full-length 1080p MP4 with soundtrack and captions exists, its link is in the reply, and the rubric table is reported with failures named.

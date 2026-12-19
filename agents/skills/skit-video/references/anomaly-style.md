@@ -44,37 +44,39 @@ The videos were studied as frame sheets and transcripts in December 2026. If the
 ## What the four share
 
 - **The demo is the joke.** The feature works exactly as advertised. The content it works on, the person it is applied to or the feeling about it is wrong.
-- **A straight-faced wrapper.** Each opens inside a recognisable prestige genre and holds it sincerely for 10 to 20 seconds.
+- **A straight-faced wrapper.** Three open inside a recognisable prestige genre and hold it sincerely for 10 to 20 seconds. The shortest, Hex, is a plain demo whose first line is already the joke.
 - **Nobody acknowledges the joke.** No winking and no fourth-wall lines. Reactions are small: "Oh, cool."
 - **Escalation in three rungs,** each worse, often followed by a pull-back that multiplies the scale.
 - **Exact facts stay exact.** Real names, real numbers, real licence. Precision is the funniest material available.
-- **Very few words.** 50 to 110 in 45 to 95 seconds. The picture does the work.
+- **Very few words.** 50 to 110 in 44 to 95 seconds, never more than about 1.2 a second. The picture does the work.
 - **Dark turns, played lightly.** Crime, injury and ruin appear without dwelling on them. The tone stays cheerful.
-- **One named throwaway.** Dale. A font called Kinky.
-- **The ending is the mechanism one step too far,** then two words ("Oh no."), then a hard cut to a wordmark with a plain descriptor.
+- **One named throwaway.** A rival bidder with a full name. A font variant with an unfortunate one.
+- **The ending is the mechanism one step too far,** then one short flat beat or none, then a hard cut to a wordmark with a plain descriptor.
 - **High craft.** Cohesive art direction and convincing genre detail. The joke is never that the video looks cheap.
 - **Dry post copy.** The text published with the video is a factual product description. Only the video is funny.
 
 ## Defaults for this user
 
 - Keep the dark premise and clean wording: no profanity unless asked.
-- No fourth-wall or crew jokes, and no wordless vocal noises from the voice model. Both were cut on request in an earlier film.
+- No fourth-wall or crew jokes, and no wordless vocal noises from the voice model.
 
 ## Rubric
 
-Score every treatment and every cut, and report the table.
+Score every treatment and every cut as pass, partial or fail, and report the table. Rows marked (cut) need a script or a finished cut; for a treatment, give a projection and say it is one. When treatments tie, prefer the one that passes the first two rows with the fewest words.
 
 | Check | Pass when |
 |---|---|
 | Demo is the joke | The feature is shown working correctly; only its content, target or register is wrong |
-| Swap test | The jokes would stop working if the product were replaced by another one |
-| Exact real facts | Every name and number was verified in the source |
-| Straight-faced open | A recognisable genre is held sincerely for 10 seconds or more |
+| Swap test | The turn and the ending would stop working if a neighbouring product or feature were swapped in |
+| One wrong thing | Only the engine is wrong; there is no second, unrelated gag |
+| Exact real facts | Every name and number is in the source; derived and invented items are labelled |
+| Straight-faced open | A recognisable genre is held sincerely for 10 seconds or more, or the film is a plain demo under 45 seconds |
 | Plays it straight | No character acknowledges a joke or the audience |
 | Escalation | Three rungs, each worse than the last |
-| Word count | 110 spoken words or fewer in 90 seconds (report the count) |
-| No dead stretch | No span over 8 seconds without a visual change or an oddity |
-| Ending | The mechanism taken one step too far, two words, then a plain wordmark |
+| Word count (cut) | At most 1.2 spoken words per second (report the count) |
+| No dead stretch (cut) | No span over 8 seconds without a visual change or an oddity |
+| Mute test | The escalation is clear with the sound off |
+| Ending | The mechanism taken one step too far, at most one short flat beat, then a plain wordmark |
 | Explain test | A viewer could state the product's one-sentence point afterwards |
 
 ## Studying more of their videos, or another studio's

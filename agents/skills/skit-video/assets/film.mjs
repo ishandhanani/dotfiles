@@ -1,6 +1,7 @@
 // Starter film: copy to <film>/src/film.mjs and replace the scenes.
+// Its content is a sample of the drawing conventions only. It is not a suggested format or premise.
 // It shows the conventions the renderer expects: one pure draw(frame) function, scenes chosen by time,
-// picture timing read from the cue sheet, mouths driven by the recorded voices, whiteboard text that writes on.
+// picture timing read from the cue sheet, mouths driven by the recorded voices, text that writes on.
 export const meta = { fps: 24, duration: 12, W: 1600, H: 900 }
 
 const ink = '#221925', cream = '#fff5d9', navy = '#213559', red = '#a52826', green = '#0d674e'
@@ -44,15 +45,15 @@ function host(x, y, s) {
 }
 
 // ---- scenes ----------------------------------------------------------------
-function lesson() {
+function scene() {
   rect(0, 0, 1600, 900, '#6b4a2f')                                                  // wall (or c.drawImage(art.room, 0, 0, 1600, 900))
   rect(70, 110, 1080, 600, '#f6f1e4'); c.strokeStyle = '#b9b9b9'; c.lineWidth = 10; c.strokeRect(70, 110, 1080, 600)
-  T('01  /  THE IDEA', 110, 180, 54, navy, 'Mark')
+  T('PANEL TITLE', 110, 180, 54, navy, 'Mark')
   const a = kit.cue('point').start                                                  // board follows the recorded line
   note('exact_real_name', 130, 300, 52, navy, a + 0.4, 'Type')
   note('79', 930, 300, 64, green, a + 0.9)
   note('something_slightly_wrong', 130, 400, 52, navy, a + 1.6, 'Type')
-  note('Dale', 930, 400, 64, red, a + 2.2)
+  note('!', 930, 400, 64, red, a + 2.2)
   host(1360, 420, 1)
 }
 function card() {
@@ -66,6 +67,6 @@ export function draw(ctx, frame, k) {
   t = frame / meta.fps
   q = Math.floor(frame / 2) / 12          // clock that advances every second frame, for a hand-animated feel
   rect(0, 0, 1600, 900, '#0d1218')
-  if (t < kit.cue('point').end + 1.5) lesson()
+  if (t < kit.cue('point').end + 1.5) scene()
   else card()
 }

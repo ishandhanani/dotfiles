@@ -2,33 +2,34 @@
 
 Read [anomaly-style.md](anomaly-style.md) first. This file is the method for producing ideas in that style for a new topic. Do the steps in order; each one narrows the next.
 
-## 1. Write the mechanism sentence
+## 1. Write the mechanism sentence and the fact pool
 
-State what the thing does in one literal sentence, with a verb and no adjectives. Not "intelligent dictation", but "it deletes the words you did not mean to say". Not "a deterministic simulation framework", but "it runs your program thousands of times while changing the clock, the network and the disk".
+State what the thing does in one literal sentence with a verb and no marketing adjectives. Keep the source's own technical terms. Not "intelligent dictation", but "it deletes the words you did not mean to say". Not "a deterministic simulation framework", but "it runs your program thousands of times while changing the clock, the network and the disk".
 
-Then list three to six true, specific facts worth showing: real names, real numbers, one surprising property. These are the only raw material. If a joke needs a fact that is not on the list, the joke is about something else.
+Then build the **fact pool**: every true, specific thing in the source that could appear on screen, each with where it was found. Real names, real numbers, and any surprising property, including ones that are unflattering. From the pool, pick the three to six facts the idea will be built on. The rest stay available to the script.
+
+Mark anything you computed from source figures as **derived**. A derived number can be used, but confirm it with the user before recording.
 
 ## 2. Choose an engine
 
-An engine is the single wrong thing in an otherwise correct demonstration. The four reference videos each use a different one. Generate at least one idea per engine before choosing.
+An engine is the single wrong thing in an otherwise correct demonstration. Try each one on the topic and write one line per engine: the idea, or why it does not fit. Some will not; passive infrastructure rarely suits "too much authority".
 
 | Engine | The question to ask | Reference |
 |---|---|---|
-| **Wrong content** | What is the worst thing this could correctly process? | Hex: a dictation cleaner tidying instructions for hiding a body |
-| **Too much authority** | What happens if it pursues a trivial goal with no limits? | OpenCode iOS: an agent sells a house to win a $15 mug |
-| **Turned on the presenter** | What if the mechanism were applied to the person explaining it? | tear: a simulation tool run on its own host |
-| **Wrong feeling** | What is the least appropriate emotion to have about this specification? | OpenMono: desire for a font |
+| **Wrong content** | What is the worst thing this could correctly process? | Hex |
+| **Too much authority** | What happens if it pursues a trivial goal with no limits? | OpenCode iOS |
+| **Turned on the presenter** | What if the mechanism were applied to the person explaining it? | tear |
+| **Wrong feeling** | What is the least appropriate emotion to have about this specification? | OpenMono |
+| **Wrong scale** | What if it were applied to something far too small or far too large? | |
+| **Taken literally** | What if the product's own nouns and verbs were physical fact? | |
 
-Two more that follow the same logic:
-
-- **Wrong scale:** the mechanism applied to something far too small or far too large (a distributed lock deciding who gets the last biscuit).
-- **Taken literally:** a metaphor in the product's own vocabulary treated as physical fact (workers, pools, heartbeats, orphans, zombies, kill signals, starvation).
-
-The engine must pass the **swap test**: if another product could be dropped into the same joke, the idea is about comedy in general and not about this topic. Rework it until the product's mechanism is what causes the events.
+Reusing an engine, a wrapper or a shape from a reference video is the method. Reusing its content (a body, a mug, a font, a named character) is copying; change the content.
 
 ## 3. Choose a wrapper
 
-The wrapper is the sincere genre the video pretends to be for its first 10 to 20 seconds. Pick one whose own rituals resemble the mechanism, so the explanation can be delivered inside the genre without stopping it.
+The wrapper is the sincere genre the video pretends to be. Pick one whose own rituals resemble the mechanism, so the explanation can be delivered inside the genre without stopping it.
+
+Write three candidates of your own before reading the table below, then use the table to find ones you missed. Reject any wrapper that only explains the product and leaves no room for a wrong thing.
 
 | Mechanism is about | Wrappers whose rituals fit |
 |---|---|
@@ -41,71 +42,68 @@ The wrapper is the sincere genre the video pretends to be for its first 10 to 20
 | A specification or a list of features | A perfume advertisement, a wine tasting, an auction |
 | Security, permissions | An airline safety video, a customs desk, a bank advertisement |
 
-Other reliable wrappers: a pharmaceutical advertisement with a side-effects reading, a 1990s corporate training video, a shopping channel, a children's programme, a public-information film, sports commentary.
+Others that work: a plain product demo (best under 45 seconds, when the first line is already the joke), a pharmaceutical advertisement with a side-effects reading, a 1990s corporate training video, a shopping channel, a children's programme, a public-information film, sports commentary.
 
-Choose by fit, then by how much the genre lets the picture carry: wrappers with a strong visual grammar need fewer words.
+Choose by fit, then by how much the genre lets the picture carry. A wrapper with a strong visual grammar needs fewer words.
 
 ## 4. Find the turn
 
-The turn is the first moment something is wrong, placed after the straight section. Make it small and unremarked: a mug becomes a coconut, the beautiful object is a novelty mug, the sentence being dictated is about a body. Nobody comments. The audience should have a second of doubt about whether they saw it.
+The turn is the first moment something is wrong. Make it small and unremarked: an object on the desk is different, the beautiful thing is a cheap thing, the sentence on screen is about something it should not be. Nobody comments. The audience should doubt for a second that they saw it.
 
 ## 5. Build the ladder
 
-Three rungs after the turn, each worse and each still a correct use of the mechanism. Write them as events, not lines. Then add a pull-back if the engine allows one: the scene was one of many, or was being watched, or has been running for years.
+Three rungs after the turn, each worse and each still a correct use of the mechanism. Write them as events, not lines. Add a pull-back if the engine allows one: the scene was one of many, or was being watched, or has been running for years.
 
-When the video has a teaching section, the examples on screen climb the same way:
-
-1. Real examples from the domain, slightly odd but plausible.
-2. One that is wrong in kind, shown without comment.
-3. The one the ending depends on.
-4. A name with no explanation.
-
-Put the first odd example in the first third of the teaching section.
+If examples appear on screen (rows, metrics, items in a list), they climb too: first real and slightly odd, then one that is wrong in kind and shown without comment, then the one the ending depends on. Put the first odd one early.
 
 ## 6. Write the ending first
 
-Decide the last ten seconds before writing anything else. It is the mechanism taken one step further than the third rung, shown as a consequence. Then two flat words from whoever is left. Then a hard cut to the product name with a plain descriptor.
+Decide the last ten seconds before writing anything else. It is the mechanism taken one step further than the third rung, shown as a consequence, followed by one short flat beat (a spoken line or a line of on-screen text) and a hard cut to the product name with a plain descriptor.
 
-Useful shapes: the absurd example was real all along; the smallest character was in control; the mechanism has now been applied to the narrator; a news crawl reports the outcome; the genre swerves into a different one for five seconds.
+Shapes the references use:
+
+- The last correct operation is the punchline, with no comment (Hex).
+- A flat status report of the damage (OpenCode iOS).
+- A pull-back that multiplies the scale (tear).
+- One more true feature that is too much to bear (OpenMono).
+- A five-second swerve into a different genre before the card.
+
+A real downside from the fact pool often makes the most honest ending. Using one is allowed; tell the user you have done it before production.
+
+If the source has no product descriptor, shorten the mechanism sentence for the card and say the wording is yours.
 
 ## 7. Cast it
 
-- At most three speaking roles. One voice is often enough.
-- A sufferer who has the problem, an authority who explains, and optionally an object or animal that turns out to matter.
-- Give the authority one deflating detail that is never mentioned: a general with a lanyard, a surgeon in swimming goggles.
-- Dull names. Dale, Colin, Brenda.
-- Add one background detail in the first scene that the ending explains.
+- At most three speaking roles. One voice is often enough, and then this step is one line.
+- The sufferer can be a person, the presenter, or a piece of data (a request, a row, a file).
+- If there is an authority figure on screen, give them one deflating detail that is never mentioned.
+- Dull names that do not come from a reference video.
 
 ## 8. Write three treatments and recommend one
 
-Produce three treatments that use different engines and different wrappers. Use this form for each, and keep each under 150 words:
+State the mechanism sentence once, then three treatments that differ in engine and wrapper. Keep each under 150 words:
 
 ```
 Title
-Mechanism sentence:
 Engine:            (one of the six)
 Wrapper:           (the genre, in five words)
-Straight section:  what is explained sincerely, and for how long
+Shape and cast:    (a shape from script.md; who speaks)
+Straight section:  what is shown sincerely, and for how long
 Turn:              the first wrong thing
 Ladder:            rung 1 / rung 2 / rung 3 / pull-back
-Ending:            consequence, the two words, the card
+Ending:            consequence, the flat beat, the card
 Facts used:        the real names and numbers that appear
+Invented:          what is made up (it must be the wrong thing, never a claim about the product)
 ```
 
-Score all three against the rubric in `anomaly-style.md`, recommend one, and say in a sentence why the other two lose. If the user supplied beats, characters or a gag, every treatment keeps them and varies only what is left.
-
-## Checks before leaving ideation
-
-- **Swap test:** the jokes depend on this product's mechanism.
-- **Mute test:** the escalation is clear with the sound off.
-- **Explain test:** a viewer could say the mechanism sentence afterwards.
-- **One wrong thing:** only the engine is wrong. A wrong content joke stacked on a wrong feeling joke on a talking animal reads as noise.
-- **No inside jokes as load-bearing beats.** A reference only the team understands can be a background detail, never a rung.
+Score all three with the treatment rows of the rubric in `anomaly-style.md`, recommend one, and say in a sentence why each of the others loses. If the user supplied beats, characters or a gag, every treatment keeps them and varies only what is left.
 
 ## Common ways ideas go wrong
 
 - Characters who are trying to be funny, or who react to the absurdity.
 - Random events that are not caused by the mechanism.
+- A second unrelated gag stacked on the engine. One wrong thing only.
 - A premise that needs a paragraph of narration to set up.
-- Jokes about the industry, the team or artificial intelligence in general.
+- Jokes about the industry, the team or artificial intelligence in general. An inside reference can be a background detail, never a rung.
 - An explanation paused for a sketch, then resumed. The explanation and the joke have to be the same footage.
+- An allegory so complete that the product never appears on screen.

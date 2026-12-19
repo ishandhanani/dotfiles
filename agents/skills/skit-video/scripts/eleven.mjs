@@ -74,7 +74,7 @@ async function tts(only) {
   })
 }
 
-// audio/catalog.json: { "hammer": { "seconds": 0.7, "prompt": "One close hammer strike ...", "kind": "sfx" | "loop" | "music" } }
+// audio/catalog.json: { "bell": { "seconds": 1.0, "prompt": "A small desk bell, one clear ding ...", "kind": "sfx" | "loop" | "music" } }
 async function sound(only) {
   const catalog = JSON.parse(fs.readFileSync('audio/catalog.json', 'utf8'))
   const ids = Object.keys(catalog).filter((k) => (!only.length || only.includes(k)) && !fs.existsSync(`audio/${k}.wav`))

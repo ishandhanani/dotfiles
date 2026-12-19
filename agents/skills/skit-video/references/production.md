@@ -26,7 +26,7 @@ Music is the easiest place to break the deadpan. Use it to sell the wrapper (a s
 
 ## Picture
 
-`src/film.mjs` exports `meta`, an optional `setup(kit)` and `draw(c, frame, kit)`. The starter shows the conventions:
+`src/film.mjs` exports `meta`, an optional `setup(kit)` and `draw(c, frame, kit)`. The starter is a sample of conventions, not a suggested format; replace its scene with whatever the script calls for (product screens, a set, a title sequence):
 
 - `draw` is a pure function of the frame number, so any frame can be rendered alone.
 - Scenes are chosen by time, and times come from `kit.cue('<line key>')`, never from numbers typed into the drawing code.
@@ -40,7 +40,7 @@ Guidance:
 - **Characters are drawn in code** from paths: a body, a head, eyes that blink, a mouth with a closed and an open state, and two or three poses. Do not copy an existing cartoon's look.
 - **Backgrounds** can be drawn in code. If the host has an image-generation tool, generated plates in `art/` look better; load them in `setup`.
 - **Text that carries facts is always drawn in code,** never baked into a generated image.
-- **Stage it like film.** Cut between a wide shot, close-ups for lines and full-screen inserts for boards or code. Change something at least every eight seconds.
+- **Stage it like film.** Cut between wide shots, close-ups and full-screen inserts. Change something at least every eight seconds.
 - **Keep text clear of characters and other text.** This is the most common visible defect.
 - **Commit to the wrapper's details:** a clock, a caption card with a title, period-appropriate typography.
 
@@ -56,7 +56,7 @@ Rendering is fast: about 70 frames per second at 1600 x 900 on a workstation, so
 ## Review loop
 
 1. `"$SK/scripts/framesheet.sh" out/film.mp4 1.5` and read every sheet.
-2. Look for overlapping text, a pose or framing held too long, a board that is unreadable when small, and any stretch with nothing odd in it.
+2. Look for overlapping text, a pose or framing held too long, text that is unreadable when small, and any stretch with nothing odd in it.
 3. Read `out/captions.srt` against the script. Re-split captions by hand if a line breaks badly.
 4. Check every on-screen identifier and number against the fact list.
 5. Score the rubric in `anomaly-style.md`.

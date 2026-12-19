@@ -14,8 +14,8 @@
 // { "fps": 24, "duration": 87.75,
 //   "roles": { "h": { "name": "Host", "pitch": 1.09 } },
 //   "dialogue": [ { "k": "intro", "start": 0.18, "speed": 1.18, "end": 5.25, "gain": -3 } ],
-//   "sound":    [ { "id": "hammer", "start": 6.1, "gain": -6, "dur": 0.7, "offset": 0, "fade": 0.1, "pan": 0,
-//                   "stem": "effects", "caption": "[hammering]" } ] }
+//   "sound":    [ { "id": "bell", "start": 6.1, "gain": -6, "dur": 0.7, "offset": 0, "fade": 0.1, "pan": 0,
+//                   "stem": "effects", "caption": "[bell]" } ] }
 // speed changes tempo only; a role's pitch shifts every line that role speaks; end trims a line (seconds);
 // gain is in dB; fade is a fade-out in seconds; pan runs from -1 (left) to 1 (right).
 import fs from 'node:fs'
