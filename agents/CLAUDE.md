@@ -39,7 +39,7 @@ Use the `memory-log` skill for meaningful results. Do not log routine edits.
 - Commit validated changes locally by default. Open non-trivial PRs as drafts and link the Linear ticket.
 - Publish Dynamo and SGLang branches and PRs only to `ishandhanani/dynamo` and `ishandhanani/sglang`, respectively.
 - If `bb` is available and the branch has an open PR, run `bb review-desk hold "$(pwd)"` before editing, committing or rebasing. Proceed if unmatched. Run `bb review-desk release "$(pwd)"` after pushing. Report any hold left for unpushed work.
-- Use `code-review` and repository guidance. Test Dynamo and SGLang changes and measure performance claims when feasible.
+- Review with repository guidance. Test Dynamo and SGLang changes and measure performance claims when feasible.
 - Post findings inline in a formal GitHub `COMMENT` review. Use `REQUEST_CHANGES` only on explicit request.
 
 ## URL fetching
