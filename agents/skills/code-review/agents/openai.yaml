@@ -1,4 +1,0 @@
-interface:
-  display_name: "Code Review"
-  short_description: "Find material correctness, safety, and performance issues"
-  default_prompt: "Use $code-review to review the current change."
