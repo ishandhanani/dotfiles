@@ -7,7 +7,7 @@ let
 in
 {
   home.activation.installAgentCLIs = lib.hm.dag.entryAfter [ "writeBoundary" "linkGeneration" ] ''
-    export PATH="$HOME/.local/bin:${pkgs.coreutils}/bin:${pkgs.curl}/bin:${pkgs.gzip}/bin:${pkgs.gnutar}/bin:${pkgs.git}/bin${darwinSystemPath}:$PATH"
+    export PATH="$HOME/.local/bin:${pkgs.coreutils}/bin:${pkgs.curl}/bin:${pkgs.gzip}/bin:${pkgs.gnutar}/bin:${pkgs.gawk}/bin:${pkgs.git}/bin${darwinSystemPath}:$PATH"
     export CI=1
     set -eo pipefail
 
